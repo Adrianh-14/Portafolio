@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPortfolio | Software Engineer</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mesh-bg"></div>
+
+    <nav id="navbar">
+        <div class="logo">ADRIAN.DEV</div>
+        <div class="nav-links">
+            <a href="#hero">Inicio</a>
+            <a href="#projects">Proyectos</a>
+            <a href="#skills">Habilidades</a>
+            <a href="#contact">Contacto</a>
+        </div>
+        <a href="#contact" class="btn btn-secondary" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;">Hablemos</a>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <span class="badge reveal">Disponible para proyectos</span>
+                <h1 class="reveal reveal-delay-1">
+                    <span>Creando el</span>
+                    <b>Futuro del Software</b>
+                </h1>
+                <p class="reveal reveal-delay-2">Desarrollador Full Stack apasionado por las interfaces inmersivas, la inteligencia artificial y el código limpio.</p>
+                <div class="cta-group reveal reveal-delay-3">
+                    <a href="#projects" class="btn btn-primary">Ver Proyectos</a>
+                    <a href="#contact" class="btn btn-secondary">Contactar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="section-title reveal">
+                <h2>Proyectos <span style="color: var(--accent-primary);">/</span></h2>
+                <p>Una selección de mis trabajos más impactantes.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card reveal">
+                    <div class="project-img">
+                        <img src="assets/ai_project_thumbnail_1774402765971.png" alt="AI Project">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">AI / ML</span>
+                        <span class="project-tag">Python</span>
+                        <h3>NeuralSaaS Platform</h3>
+                        <p>Plataforma de IA generativa con procesamiento en tiempo real y dashboards avanzados.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card reveal">
+                    <div class="project-img">
+                        <img src="assets/ecommerce_project_thumbnail_1774402782088.png" alt="E-commerce Project">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">E-commerce</span>
+                        <span class="project-tag">Next.js</span>
+                        <h3>LuxeCommerce</h3>
+                        <p>Tienda online de alta gama con enfoque en minimalismo y transiciones suaves.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="tech-section">
+            <div class="orbit-container reveal">
+                <div class="orbit-center">
+                    <ion-icon name="code-slash" style="font-size: 2.5rem; color: var(--accent-primary);"></ion-icon>
+                </div>
+                <!-- Icons for the orbit -->
+                <div class="orbit-item" id="icon1"><ion-icon name="logo-react"></ion-icon></div>
+                <div class="orbit-item" id="icon2"><ion-icon name="logo-nodejs"></ion-icon></div>
+                <div class="orbit-item" id="icon3"><ion-icon name="logo-python"></ion-icon></div>
+                <div class="orbit-item" id="icon4"><ion-icon name="logo-javascript"></ion-icon></div>
+                <div class="orbit-item" id="icon5"><ion-icon name="logo-html5"></ion-icon></div>
+                <div class="orbit-item" id="icon6"><ion-icon name="logo-css3"></ion-icon></div>
+                <div class="orbit-item" id="icon7"><ion-icon name="logo-github"></ion-icon></div>
+                <div class="orbit-item" id="icon8"><ion-icon name="logo-firebase"></ion-icon></div>
+            </div>
+            
+            <div style="position: absolute; right: 10%; max-width: 400px;" class="reveal">
+                <h2>Tech Stack</h2>
+                <p>Dominio de herramientas modernas para construir productos escalables y hermosos.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="section-title reveal" style="text-align: center;">
+                <h2>¿Tienes un proyecto?</h2>
+                <p>Hagámoslo realidad juntos.</p>
+            </div>
+
+            <div class="console-widget reveal">
+                <div class="console-header">
+                    <div class="dot dot-r"></div>
+                    <div class="dot dot-y"></div>
+                    <div class="dot dot-g"></div>
+                    <span style="font-size: 0.7rem; color: #555; margin-left: 10px;">bash — contact.sh</span>
+                </div>
+                <div class="console-body" id="console-content">
+                    <p>> initializing contact_module...</p>
+                    <p>> status: online</p>
+                    <p>> location: remote_office</p>
+                    <br>
+                    <p style="color: #fff;">$ send_message --to "adrian@dev.com"</p>
+                    <p>> type your message below:</p>
+                    <p style="color: #555;">(Interactivo en desarrollo...)</p>
+                    <p><span class="cursor"></span></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 4rem 10%; text-align: center; border-top: 1px solid var(--glass-border);">
+        <p style="color: var(--text-dim); font-size: 0.8rem;">&copy; 2026 ADRIAN.DEV — HECHO CON ARTE Y CÓDIGO</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
