@@ -82,6 +82,101 @@ document.addEventListener('DOMContentLoaded', () => {
 
     animateOrbit();
 
+    // Project Gallery
+    const projectImages = {
+        'misgustos-shop': [
+            'img/misgustosshop.png'
+        ],
+        'kamila-rrhh': [
+            'img/kamila-dashboard.jpeg',
+            'img/kamila-payroll.jpeg',
+            'img/kamila-facial-recognition.jpeg',
+            'img/kamila-employees.jpeg',
+            'img/kamila-login.jpeg'
+        ]
+    };
+
+    const overlay = document.getElementById('galleryOverlay');
+    const galleryImage = document.getElementById('galleryImage');
+    const galleryCounter = document.getElementById('galleryCounter');
+    const galleryThumbs = document.getElementById('galleryThumbs');
+    const galleryClose = document.getElementById('galleryClose');
+    const galleryPrev = document.getElementById('galleryPrev');
+    const galleryNext = document.getElementById('galleryNext');
+
+    let currentProject = [];
+    let currentIndex = 0;
+
+    function openGallery(projectId) {
+        currentProject = projectImages[projectId] || [];
+        if (!currentProject.length) return;
+        currentIndex = 0;
+        showImage();
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function showImage() {
+        galleryImage.src = currentProject[currentIndex];
+        galleryImage.alt = `Imagen ${currentIndex + 1}`;
+        galleryCounter.textContent = `${currentIndex + 1} / ${currentProject.length}`;
+
+        galleryThumbs.innerHTML = '';
+        currentProject.forEach((src, i) => {
+            const thumb = document.createElement('img');
+            thumb.src = src;
+            thumb.alt = `Thumb ${i + 1}`;
+            if (i === currentIndex) thumb.classList.add('active');
+            thumb.addEventListener('click', () => {
+                currentIndex = i;
+                showImage();
+            });
+            galleryThumbs.appendChild(thumb);
+        });
+
+        galleryPrev.style.display = currentProject.length > 1 ? 'flex' : 'none';
+        galleryNext.style.display = currentProject.length > 1 ? 'flex' : 'none';
+    }
+
+    function prevImage() {
+        if (currentProject.length < 2) return;
+        currentIndex = (currentIndex - 1 + currentProject.length) % currentProject.length;
+        showImage();
+    }
+
+    function nextImage() {
+        if (currentProject.length < 2) return;
+        currentIndex = (currentIndex + 1) % currentProject.length;
+        showImage();
+    }
+
+    function closeGallery() {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const projectId = card.dataset.project;
+            openGallery(projectId);
+        });
+    });
+
+    galleryClose.addEventListener('click', closeGallery);
+    galleryPrev.addEventListener('click', prevImage);
+    galleryNext.addEventListener('click', nextImage);
+
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeGallery();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (!overlay.classList.contains('active')) return;
+        if (e.key === 'Escape') closeGallery();
+        if (e.key === 'ArrowLeft') prevImage();
+        if (e.key === 'ArrowRight') nextImage();
+    });
+
     // Console Typing Effect (Minimal)
     const consoleText = document.querySelector('#console-content');
     // We could add more complex typing here if needed.

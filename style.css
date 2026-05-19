@@ -321,11 +321,19 @@ section {
 /* Widget: Tech Orbit */
 .tech-section {
     position: relative;
-    height: 80vh;
+    min-height: 80vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
     overflow: hidden;
+    padding: 40px 5%;
+}
+
+.tech-stack-text {
+    max-width: 400px;
+    text-align: left;
 }
 
 .orbit-container {
@@ -430,6 +438,123 @@ section {
 .reveal-delay-1 { transition-delay: 0.2s; }
 .reveal-delay-2 { transition-delay: 0.4s; }
 .reveal-delay-3 { transition-delay: 0.6s; }
+
+/* Gallery Modal */
+.gallery-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(10px);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+.gallery-overlay.active {
+    display: flex;
+}
+
+.gallery-content {
+    max-width: 80vw;
+    max-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 12px;
+    object-fit: contain;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-size: 2.5rem;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10;
+    opacity: 0.7;
+}
+
+.gallery-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    color: #fff;
+    cursor: pointer;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    opacity: 0.7;
+    user-select: none;
+}
+
+.gallery-nav:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.gallery-prev { left: 1.5rem; }
+.gallery-next { right: 1.5rem; }
+
+.gallery-counter {
+    position: absolute;
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    font-family: var(--font-body);
+}
+
+.gallery-thumbnails {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gallery-thumbnails img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.5;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.gallery-thumbnails img.active {
+    opacity: 1;
+    border-color: var(--accent-primary);
+}
+
+.gallery-thumbnails img:hover {
+    opacity: 0.8;
+}
 
 /* Mobile */
 @media (max-width: 768px) {
