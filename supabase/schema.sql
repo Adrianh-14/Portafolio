@@ -72,6 +72,27 @@ create table if not exists public.contact_messages (
 );
 
 -- ---------------------------------------------------------
+-- Columnas del rediseño (seguro correrlo aunque ya tengas las tablas)
+-- ---------------------------------------------------------
+alter table public.profile add column if not exists photo_tag text not null default '';
+alter table public.profile add column if not exists highlight text not null default '';
+
+alter table public.projects add column if not exists image_style text not null default 'desktop';
+alter table public.projects drop constraint if exists projects_image_style_check;
+alter table public.projects add constraint projects_image_style_check check (image_style in ('desktop', 'mobile'));
+
+alter table public.technologies add column if not exists category text not null default 'Herramientas';
+alter table public.technologies drop constraint if exists technologies_category_check;
+alter table public.technologies add constraint technologies_category_check
+  check (category in ('Frontend', 'Backend', 'Datos', 'Herramientas'));
+
+-- Solicitudes del formulario: tipo de proyecto, presupuesto, plazo y prioridad
+alter table public.contact_messages add column if not exists project_types text[] not null default '{}';
+alter table public.contact_messages add column if not exists budget text not null default '';
+alter table public.contact_messages add column if not exists timeline text not null default '';
+alter table public.contact_messages add column if not exists priority text not null default '';
+
+-- ---------------------------------------------------------
 -- Seguridad (RLS): el público solo puede LEER lo publicado.
 -- Las escrituras las hace el servidor con la service role key
 -- después de verificar que quien llama es el administrador.

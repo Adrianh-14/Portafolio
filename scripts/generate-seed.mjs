@@ -2,29 +2,31 @@
 // (perfil, los proyectos reales del portafolio original y las tecnologías).
 // Uso: node scripts/generate-seed.mjs
 import * as icons from 'simple-icons';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const profile = {
   full_name: 'Adrian Hendrix De Jesus',
-  role: 'Software Engineer',
+  role: 'Software Engineer | Full-stack .NET + React | Estudiante ITLA',
   badge: 'Disponible para proyectos',
-  hero_title: 'Creando el',
-  hero_highlight: 'Futuro del Software',
-  bio: 'Joven estudiante del ITLA apasionado por la tecnología y el desarrollo continuo, buscando siempre la solución a problemas complejos.',
+  hero_title: '',
+  hero_highlight: '',
+  bio: 'Software Engineer en formación en el ITLA. Construyo sistemas reales: e-commerce, nómina y reconocimiento facial. Un año de experiencia en el sector financiero.',
   about:
     'Actualmente curso mis últimas materias para graduarme del ITLA. Tengo un año de experiencia en el sector financiero y me interesa aprender en más áreas para llevar mi carrera al siguiente nivel.',
+  photo_tag: "ITLA '26",
+  highlight: '1 año en el sector financiero',
   avatar_url: null,
   email: 'adrien1138@gmail.com',
-  location: 'República Dominicana',
+  location: 'Santo Domingo, RD',
   cv_url: null,
   socials: { github: 'https://github.com/Adrianh-14' },
   available: true,
-  projects_title: 'Proyectos',
-  projects_subtitle: 'Una selección de mis trabajos más impactantes.',
-  stack_title: 'Tech Stack',
-  stack_subtitle: 'Herramientas que domino y las que estoy aprendiendo ahora mismo.',
-  contact_title: '¿Tienes un proyecto?',
-  contact_subtitle: 'Hagámoslo realidad juntos.',
+  projects_title: 'Proyectos seleccionados',
+  projects_subtitle: '',
+  stack_title: 'Stack',
+  stack_subtitle: '',
+  contact_title: '¿Tienes un proyecto? Hablemos.',
+  contact_subtitle: 'Cuéntame qué necesitas, tu presupuesto y para cuándo, y te respondo con una propuesta.',
 };
 
 const projects = [
@@ -37,6 +39,7 @@ const projects = [
     images: ['/projects/misgustosshop.png'],
     live_url: null,
     repo_url: null,
+    image_style: 'desktop',
     featured: true,
     published: true,
     sort_order: 0,
@@ -58,32 +61,36 @@ const projects = [
     ],
     live_url: null,
     repo_url: null,
+    image_style: 'mobile',
     featured: true,
     published: true,
     sort_order: 1,
   },
 ];
 
-// Las del carrusel original + las usadas en los proyectos.
-const techSlugs = [
-  ['react', 'domino'],
-  ['nodedotjs', 'domino'],
-  ['python', 'domino'],
-  ['javascript', 'domino'],
-  ['typescript', 'domino'],
-  ['html5', 'domino'],
-  ['css', 'domino'],
-  ['dotnet', 'domino'],
-  ['github', 'domino'],
-  ['firebase', 'domino'],
-  ['linux', 'domino'],
+// Las del carrusel original + las usadas en los proyectos, con su categoría.
+export const techSlugs = [
+  ['react', 'domino', 'Frontend'],
+  ['javascript', 'domino', 'Frontend'],
+  ['typescript', 'domino', 'Frontend'],
+  ['html5', 'domino', 'Frontend'],
+  ['css', 'domino', 'Frontend'],
+  ['nodedotjs', 'domino', 'Backend'],
+  ['python', 'domino', 'Backend'],
+  ['dotnet', 'domino', 'Backend'],
+  ['firebase', 'domino', 'Datos'],
+  ['github', 'domino', 'Herramientas'],
+  ['linux', 'domino', 'Herramientas'],
+  ['nextdotjs', 'aprendiendo', 'Frontend'],
+  ['supabase', 'aprendiendo', 'Datos'],
+  ['docker', 'aprendiendo', 'Herramientas'],
 ];
 
 const all = Object.values(icons);
-const technologies = techSlugs.map(([slug, level], i) => {
+const technologies = techSlugs.map(([slug, level, category], i) => {
   const icon = all.find((x) => x.slug === slug);
   if (!icon) throw new Error(`Icono no encontrado: ${slug}`);
-  return { slug, name: icon.title, hex: icon.hex, svg_path: icon.path, icon_url: null, level, visible: true, sort_order: i };
+  return { slug, name: icon.title, hex: icon.hex, svg_path: icon.path, icon_url: null, level, category, visible: true, sort_order: i };
 });
 
 writeFileSync(
@@ -112,4 +119,18 @@ sql += insert('profile', { id: 1, ...profile }, 'id') + '\n';
 for (const p of projects) sql += insert('projects', p, 'slug') + '\n';
 for (const t of technologies) sql += insert('technologies', t, 'slug') + '\n';
 writeFileSync(new URL('../supabase/seed.sql', import.meta.url), sql);
-console.log('OK: seed-data.json y seed.sql generados');
+
+// Para quien ya corrió el seed anterior: pone la categoría a las tecnologías que ya existen.
+let migration = `-- Rediseño: ejecútalo en Supabase > SQL Editor si ya habías corrido schema.sql y seed.sql antes.\n-- (Si es una instalación nueva, basta con schema.sql + seed.sql.)\n\n`;
+migration += readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8')
+  .split('\n')
+  .filter((l) => l.startsWith('alter table') || l.startsWith('  check ('))
+  .join('\n') + '\n\n';
+for (const t of technologies) {
+  migration += `update public.technologies set category = ${q(t.category)} where slug = ${q(t.slug)};\n`;
+}
+migration += `\nupdate public.projects set image_style = 'mobile' where slug = 'kamila-rrhh';\n`;
+migration += `update public.profile set photo_tag = ${q(profile.photo_tag)}, highlight = ${q(profile.highlight)} where id = 1 and highlight = '';\n\n`;
+for (const t of technologies.filter((t) => t.level === 'aprendiendo')) migration += insert('technologies', t, 'slug') + '\n';
+writeFileSync(new URL('../supabase/rediseno.sql', import.meta.url), migration);
+console.log('OK: seed-data.json, seed.sql y rediseno.sql generados');

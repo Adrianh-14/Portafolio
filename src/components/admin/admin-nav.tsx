@@ -8,7 +8,7 @@ const ITEMS = [
   ['/admin/perfil', 'Perfil y textos'],
   ['/admin/proyectos', 'Proyectos'],
   ['/admin/tecnologias', 'Tecnologías'],
-  ['/admin/mensajes', 'Mensajes'],
+  ['/admin/mensajes', 'Solicitudes'],
 ] as const;
 
 export function AdminNav() {

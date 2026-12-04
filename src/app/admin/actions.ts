@@ -9,7 +9,7 @@ import { requireAdmin } from '@/lib/auth';
 import { PORTFOLIO_TAG } from '@/lib/data';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createSessionClient } from '@/lib/supabase/server';
-import type { TechLevel } from '@/lib/types';
+import { TECH_CATEGORIES, type TechCategory, type TechLevel } from '@/lib/types';
 
 export type FormState = { ok: boolean; message: string } | null;
 
@@ -61,10 +61,9 @@ const profileSchema = z.object({
   full_name: text(120).min(2, 'El nombre es obligatorio'),
   role: text(120),
   badge: text(120),
-  hero_title: text(120),
-  hero_highlight: text(120),
   bio: text(600),
-  about: text(3000),
+  photo_tag: text(40),
+  highlight: text(160),
   email: z.union([z.literal(''), z.email('Correo no válido')]),
   location: text(120),
   available: z.boolean(),
@@ -132,6 +131,7 @@ const projectSchema = z.object({
   images: z.array(z.string().min(1)).max(20),
   live_url: url,
   repo_url: url,
+  image_style: z.enum(['desktop', 'mobile']),
   featured: z.boolean(),
   published: z.boolean(),
 });
@@ -148,6 +148,7 @@ export async function saveProject(_prev: FormState, form: FormData): Promise<For
         .map((t) => t.trim())
         .filter(Boolean),
       images: JSON.parse(raw.images || '[]'),
+      image_style: raw.image_style || 'desktop',
       featured: raw.featured === 'on',
       published: raw.published === 'on',
     });
@@ -244,14 +245,37 @@ const POPULAR = [
   'graphql', 'prisma', 'vite', 'svelte', 'rabbitmq', 'jest', 'githubactions', 'blazor', 'dotenv',
 ];
 
-export async function addTechnology(slug: string, level: TechLevel): Promise<FormState> {
+/** Categoría sugerida para un logo del catálogo (se puede cambiar luego). */
+function guessCategory(slug: string): TechCategory {
+  const map: Record<string, TechCategory> = {
+    react: 'Frontend', nextdotjs: 'Frontend', angular: 'Frontend', vuedotjs: 'Frontend', svelte: 'Frontend', html5: 'Frontend',
+    css: 'Frontend', tailwindcss: 'Frontend', javascript: 'Frontend', typescript: 'Frontend', vite: 'Frontend', flutter: 'Frontend',
+    nodedotjs: 'Backend', python: 'Backend', dotnet: 'Backend', express: 'Backend', nestjs: 'Backend', django: 'Backend',
+    flask: 'Backend', fastapi: 'Backend', laravel: 'Backend', php: 'Backend', go: 'Backend', rust: 'Backend', kotlin: 'Backend',
+    graphql: 'Backend', blazor: 'Backend', cplusplus: 'Backend', swift: 'Backend',
+    postgresql: 'Datos', mysql: 'Datos', mongodb: 'Datos', supabase: 'Datos', firebase: 'Datos', redis: 'Datos', prisma: 'Datos',
+    sqlite: 'Datos', mariadb: 'Datos',
+  };
+  return map[slug] ?? 'Herramientas';
+}
+
+export async function addTechnology(slug: string, level: TechLevel, category?: TechCategory): Promise<FormState> {
   try {
     const icon = catalog.find((i) => i.slug === slug);
     if (!icon) throw new Error('Icono no encontrado');
     const client = await db();
     const { count } = await client.from('technologies').select('*', { count: 'exact', head: true });
     const { error } = await client.from('technologies').upsert(
-      { slug: icon.slug, name: icon.name, hex: icon.hex, svg_path: icon.path, level, visible: true, sort_order: count ?? 0 },
+      {
+        slug: icon.slug,
+        name: icon.name,
+        hex: icon.hex,
+        svg_path: icon.path,
+        level,
+        category: category && TECH_CATEGORIES.includes(category) ? category : guessCategory(icon.slug),
+        visible: true,
+        sort_order: count ?? 0,
+      },
       { onConflict: 'slug' },
     );
     if (error) throw error;
@@ -271,6 +295,7 @@ const customTechSchema = z.object({
     .transform((v) => v.replace('#', '')),
   icon_url: url,
   level: z.enum(['domino', 'aprendiendo']),
+  category: z.enum(TECH_CATEGORIES),
 });
 
 /** Para tecnologías que no están en Simple Icons (p. ej. C#, Java, SQL Server). */
@@ -291,7 +316,8 @@ export async function addCustomTechnology(_prev: FormState, form: FormData): Pro
   }
 }
 
-export async function updateTechnology(id: string, patch: { level?: TechLevel; visible?: boolean }) {
+export async function updateTechnology(id: string, patch: { level?: TechLevel; visible?: boolean; category?: TechCategory }) {
+  if (patch.category && !TECH_CATEGORIES.includes(patch.category)) return;
   const client = await db();
   await client.from('technologies').update(patch).eq('id', id);
   changed();

@@ -8,7 +8,7 @@ export default function TechPage() {
     <>
       <PageHeader
         title="Tecnologías"
-        description="Busca en el catálogo completo y marca cada una como “Domino” o “Aprendiendo”. Así se arma la pasarela y la órbita."
+        description="Elige tu stack del catálogo de logos oficiales, agrúpalo por categoría y marca cada una como “Domino” o “Aprendiendo”."
       />
       <Suspense fallback={<PanelSkeleton />}>
         <Loader />

@@ -29,6 +29,12 @@ export function ProjectForm({ project, justSaved }: { project?: Project; justSav
 
       <Card title="Imágenes" description="La primera es la portada. Pasa el mouse sobre una imagen para moverla o quitarla.">
         <ImageUploader value={images} onChange={setImages} folder="projects" multiple />
+        <Field label="Tipo de capturas" hint="Escritorio: la portada dentro de una ventana de navegador. Móvil: las 2 primeras como teléfonos.">
+          <select name="image_style" defaultValue={project?.image_style ?? 'desktop'} className={`${inputCls} max-w-xs`}>
+            <option value="desktop">De escritorio</option>
+            <option value="mobile">De móvil</option>
+          </select>
+        </Field>
       </Card>
 
       <Card title="Información">
@@ -61,7 +67,7 @@ export function ProjectForm({ project, justSaved }: { project?: Project; justSav
         <Field label="Descripción completa" hint="Se muestra en la página del proyecto. Puedes usar saltos de línea.">
           <textarea name="description" rows={7} defaultValue={project?.description} className={inputCls} />
         </Field>
-        <Field label="Tags" hint="Separados por coma. Ej.: E-commerce, .NET, React">
+        <Field label="Tags" hint="Separados por coma. Los 3 primeros van junto al número; el resto como etiquetas.">
           <input name="tags" defaultValue={project?.tags.join(', ')} className={inputCls} />
         </Field>
       </Card>

@@ -20,7 +20,6 @@ export async function generateMetadata({ params }: PageProps<'/proyectos/[slug]'
 export default function ProjectPage({ params }: PageProps<'/proyectos/[slug]'>) {
   return (
     <>
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-mesh" />
       <main className="mx-auto max-w-6xl px-5 py-12">
         <Link href="/#proyectos" className="inline-flex items-center gap-2 text-sm text-dim transition hover:text-fg">
           <ArrowLeft width={16} height={16} /> Volver a proyectos

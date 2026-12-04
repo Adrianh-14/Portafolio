@@ -7,7 +7,6 @@ export const metadata: Metadata = { title: 'Admin', robots: { index: false } };
 export default function LoginPage() {
   return (
     <main className="grid min-h-dvh place-items-center px-5">
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-mesh" />
       <div className="w-full max-w-sm space-y-6 rounded-3xl border border-line bg-ink-2/80 p-8 backdrop-blur">
         <div>
           <p className="font-mono text-xs text-cyan">$ sudo admin</p>

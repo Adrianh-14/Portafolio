@@ -16,36 +16,33 @@ export function ProfileForm({ profile }: { profile: Profile }) {
       <input type="hidden" name="avatar_url" value={avatar[0] ?? ''} />
       <input type="hidden" name="cv_url" value={cv[0] ?? ''} />
 
-      <Card title="Foto de perfil" description="Aparece en el centro de la órbita de tecnologías.">
+      <Card title="Foto de perfil" description="Aparece en la tarjeta grande junto a tu nombre y en el menú.">
         <ImageUploader value={avatar} onChange={setAvatar} folder="profile" shape="round" />
       </Card>
 
       <Card title="Presentación">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Nombre completo">
+          <Field label="Nombre completo" hint="Las dos primeras palabras van en blanco y el resto en gris.">
             <input name="full_name" defaultValue={profile.full_name} required className={inputCls} />
           </Field>
-          <Field label="Rol">
-            <input name="role" defaultValue={profile.role} className={inputCls} placeholder="Software Engineer" />
+          <Field label="Roles" hint="Sepáralos con | y van rotando sobre la foto.">
+            <input name="role" defaultValue={profile.role} className={inputCls} placeholder="Software Engineer | Full-stack .NET + React" />
           </Field>
-          <Field label="Título (línea 1)">
-            <input name="hero_title" defaultValue={profile.hero_title} className={inputCls} />
+          <Field label="Etiqueta de la foto" hint={"Texto pequeño en color, p. ej. ITLA '26."}>
+            <input name="photo_tag" defaultValue={profile.photo_tag} className={inputCls} />
           </Field>
-          <Field label="Título resaltado (línea 2)">
-            <input name="hero_highlight" defaultValue={profile.hero_highlight} className={inputCls} />
+          <Field label="Dato destacado" hint="Va en la tarjeta de color, debajo de los números.">
+            <input name="highlight" defaultValue={profile.highlight} className={inputCls} placeholder="1 año en el sector financiero" />
           </Field>
-          <Field label="Insignia de disponibilidad" className="sm:col-span-2">
+          <Field label="Disponibilidad" className="sm:col-span-2" hint="Se muestra con un punto verde junto a tu ubicación.">
             <div className="flex flex-wrap items-center gap-4">
               <input name="badge" defaultValue={profile.badge} className={`${inputCls} max-w-sm`} />
               <Toggle name="available" defaultChecked={profile.available} label="Mostrar como disponible" />
             </div>
           </Field>
         </div>
-        <Field label="Bio corta" hint="Aparece debajo del título principal.">
+        <Field label="Presentación corta" hint="El párrafo debajo de tu nombre.">
           <textarea name="bio" defaultValue={profile.bio} rows={3} className={inputCls} />
-        </Field>
-        <Field label="Sobre mí" hint="Texto de la sección “Quién soy”.">
-          <textarea name="about" defaultValue={profile.about} rows={5} className={inputCls} />
         </Field>
       </Card>
 
@@ -73,19 +70,19 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           <Field label="Stack: título">
             <input name="stack_title" defaultValue={profile.stack_title} className={inputCls} />
           </Field>
-          <Field label="Stack: subtítulo">
+          <Field label="Stack: subtítulo (opcional)">
             <input name="stack_subtitle" defaultValue={profile.stack_subtitle} className={inputCls} />
           </Field>
           <Field label="Proyectos: título">
             <input name="projects_title" defaultValue={profile.projects_title} className={inputCls} />
           </Field>
-          <Field label="Proyectos: subtítulo">
+          <Field label="Proyectos: subtítulo (opcional)">
             <input name="projects_subtitle" defaultValue={profile.projects_subtitle} className={inputCls} />
           </Field>
           <Field label="Contacto: título">
             <input name="contact_title" defaultValue={profile.contact_title} className={inputCls} />
           </Field>
-          <Field label="Contacto: subtítulo">
+          <Field label="Contacto: texto">
             <input name="contact_subtitle" defaultValue={profile.contact_subtitle} className={inputCls} />
           </Field>
         </div>

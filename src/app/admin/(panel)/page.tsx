@@ -17,7 +17,7 @@ async function Overview() {
   const cards = [
     { href: '/admin/proyectos', label: 'Proyectos', value: projects.length, sub: `${projects.filter((p) => p.published).length} publicados` },
     { href: '/admin/tecnologias', label: 'Tecnologías', value: techs.length, sub: `${techs.filter((t) => t.level === 'aprendiendo').length} aprendiendo` },
-    { href: '/admin/mensajes', label: 'Mensajes', value: messages.length, sub: `${unread} sin leer` },
+    { href: '/admin/mensajes', label: 'Solicitudes', value: messages.length, sub: `${unread} sin leer` },
   ];
   return (
     <>

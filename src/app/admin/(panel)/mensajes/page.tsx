@@ -6,7 +6,7 @@ import { adminGetMessages } from '@/lib/admin-data';
 export default function MessagesPage() {
   return (
     <>
-      <PageHeader title="Mensajes" description="Lo que te escriben desde el formulario de contacto." />
+      <PageHeader title="Solicitudes" description="Lo que te envían desde el formulario de contacto del portafolio." />
       <Suspense fallback={<PanelSkeleton />}>
         <Loader />
       </Suspense>

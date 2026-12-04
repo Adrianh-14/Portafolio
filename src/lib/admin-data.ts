@@ -27,7 +27,7 @@ export async function adminGetProject(id: string): Promise<Project | null> {
 export async function adminGetTechnologies(): Promise<Technology[]> {
   await requireAdmin();
   const { data } = await createAdminClient().from('technologies').select('*').order('sort_order').order('name');
-  return (data ?? []) as Technology[];
+  return ((data ?? []) as Technology[]).map((t) => ({ ...t, category: t.category ?? 'Herramientas' }));
 }
 
 export async function adminGetMessages(): Promise<ContactMessage[]> {
@@ -37,5 +37,11 @@ export async function adminGetMessages(): Promise<ContactMessage[]> {
     .select('*')
     .order('created_at', { ascending: false })
     .limit(200);
-  return (data ?? []) as ContactMessage[];
+  return ((data ?? []) as ContactMessage[]).map((m) => ({
+    ...m,
+    project_types: m.project_types ?? [],
+    budget: m.budget ?? '',
+    timeline: m.timeline ?? '',
+    priority: m.priority ?? '',
+  }));
 }

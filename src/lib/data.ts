@@ -34,8 +34,9 @@ export async function getPortfolio(): Promise<Portfolio> {
 
   return {
     profile: { ...seedPortfolio.profile, ...(profile.data as Profile | null) },
-    projects: (projects.data ?? []) as Project[],
-    technologies: (technologies.data ?? []) as Technology[],
+    // Valores por defecto por si aún no se corrió supabase/rediseno.sql
+    projects: ((projects.data ?? []) as Project[]).map((p) => ({ ...p, image_style: p.image_style ?? 'desktop' })),
+    technologies: ((technologies.data ?? []) as Technology[]).map((t) => ({ ...t, category: t.category ?? 'Herramientas' })),
   };
 }
 

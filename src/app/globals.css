@@ -1,21 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #050507;
-  --color-ink-2: #0b0b10;
-  --color-line: rgb(255 255 255 / 0.08);
+  --color-ink: #0a0a0b;
+  --color-ink-2: #141417;
+  --color-card: rgb(20 20 23 / 0.8);
+  --color-line: #2e2e32;
+  --color-line-soft: rgb(255 255 255 / 0.08);
   --color-glass: rgb(255 255 255 / 0.03);
-  --color-fg: #e8e8ec;
-  --color-dim: #9a9aa6;
-  --color-cyan: #00f5ff;
-  --color-violet: #7c3aed;
+  --color-fg: #edede8;
+  --color-body: #c9c9c4;
+  --color-dim: #a3a39e;
+  --color-mute: #8a8a85;
+  --color-faint: #5c5c60;
+  --color-cyan: #3ee6f0;
+  --color-violet: #a78bfa;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-shimmer: shimmer 2.8s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
 
   @keyframes marquee {
-    from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
   }
 }
 
@@ -27,52 +41,44 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: rgb(0 245 255 / 0.25); }
+::selection { background: rgb(62 230 240 / 0.25); }
 
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--color-ink); }
 ::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.1); border-radius: 8px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-cyan); }
 
-/* Fondo con malla de color */
-.bg-mesh {
-  background:
-    radial-gradient(60% 50% at 15% 10%, rgb(124 58 237 / 0.22), transparent 70%),
-    radial-gradient(50% 40% at 85% 20%, rgb(0 245 255 / 0.12), transparent 70%),
-    radial-gradient(60% 50% at 50% 100%, rgb(124 58 237 / 0.12), transparent 70%);
-}
-.bg-grid {
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+/* Tarjeta del sitio: casi opaca para que el código del fondo se vea tenue */
+@utility card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line-soft);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
 }
 
-.text-gradient {
-  background: linear-gradient(90deg, var(--color-cyan), #a78bfa 60%, var(--color-violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Botón con brillo que recorre (estilo Magic UI "Shimmer Button") */
+@utility shimmer {
+  background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
 }
 
-/* Órbita de tecnologías: cada icono se coloca con --angle y se contrarrota */
-.orbit-item {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle)));
+/* Proyectos: se inclinan un poco al pasar el mouse */
+@utility tilt {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s;
+  &:hover {
+    transform: perspective(1200px) rotateX(2deg) rotateY(-2deg) translateY(-6px);
+    border-color: rgb(255 255 255 / 0.2);
+  }
 }
 
 .marquee-mask {
-  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 .marquee-track:hover { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .orbit-ring, .orbit-counter { animation: none !important; }
-}
-
-@keyframes orbit-spin {
-  to { transform: rotate(360deg); }
+  .animate-marquee, .animate-shimmer, .animate-blink, .shimmer { animation: none !important; }
+  .tilt:hover { transform: none; }
 }
