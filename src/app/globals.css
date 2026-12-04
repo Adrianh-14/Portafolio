@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0a0b;
+  --color-ink-2: #141417;
+  --color-card: rgb(20 20 23 / 0.8);
+  --color-line: #2e2e32;
+  --color-line-soft: rgb(255 255 255 / 0.08);
+  --color-glass: rgb(255 255 255 / 0.03);
+  --color-fg: #edede8;
+  --color-body: #c9c9c4;
+  --color-dim: #a3a39e;
+  --color-mute: #8a8a85;
+  --color-faint: #5c5c60;
+  --color-cyan: #3ee6f0;
+  --color-violet: #a78bfa;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-shimmer: shimmer 2.8s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+}
+
+html { scroll-behavior: smooth; color-scheme: dark; }
+
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgb(62 230 240 / 0.25); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-ink); }
+::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.1); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-cyan); }
+
+/* Tarjeta del sitio: casi opaca para que el código del fondo se vea tenue */
+@utility card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line-soft);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+/* Botón con brillo que recorre (estilo Magic UI "Shimmer Button") */
+@utility shimmer {
+  background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Proyectos: se inclinan un poco al pasar el mouse */
+@utility tilt {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s;
+  &:hover {
+    transform: perspective(1200px) rotateX(2deg) rotateY(-2deg) translateY(-6px);
+    border-color: rgb(255 255 255 / 0.2);
+  }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-shimmer, .animate-blink, .shimmer { animation: none !important; }
+  .tilt:hover { transform: none; }
+}
