@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { ProjectGallery } from '@/components/project-gallery';
 import { ArrowLeft, ArrowUpRight, GithubIcon } from '@/components/icons';
 import { getPortfolio, getProjectBySlug } from '@/lib/data';
+import { jsonLd, projectSchema } from '@/lib/site';
 
 export async function generateStaticParams() {
   const { projects } = await getPortfolio();
@@ -13,8 +14,18 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<'/proyectos/[slug]'>): Promise<Metadata> {
-  const project = await getProjectBySlug((await params).slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  const [{ profile }, project] = await Promise.all([getPortfolio(), getProjectBySlug((await params).slug)]);
+  if (!project) return { title: 'Proyecto no encontrado', robots: { index: false } };
+  const title = `${project.title}${project.tags.length ? ` · ${project.tags.slice(0, 2).join(', ')}` : ''}`;
+  const url = `/proyectos/${project.slug}`;
+  return {
+    title,
+    description: project.summary,
+    keywords: [project.title, ...project.tags],
+    alternates: { canonical: url },
+    openGraph: { type: 'article', locale: 'es_DO', siteName: profile.full_name, authors: [profile.full_name], url, title: project.title, description: project.summary },
+    twitter: { card: 'summary_large_image', title: project.title, description: project.summary },
+  };
 }
 
 export default function ProjectPage({ params }: PageProps<'/proyectos/[slug]'>) {
@@ -38,6 +49,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
 
   return (
     <article className="mt-10 space-y-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(projectSchema(project)) }} />
       <header className="grid gap-6 lg:grid-cols-[2fr_1fr] lg:items-end">
         <div className="space-y-4">
           <div className="flex flex-wrap gap-2">

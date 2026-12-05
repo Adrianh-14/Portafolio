@@ -39,7 +39,7 @@ export function ProjectGallery({ images, title }: { images: string[]; title: str
               onClick={() => setIndex(i)}
               className={`relative aspect-[16/10] w-36 shrink-0 overflow-hidden rounded-xl border transition ${i === index ? 'border-cyan' : 'border-line opacity-60 hover:opacity-100'}`}
             >
-              <Image src={src} alt={`Miniatura ${i + 1}`} fill sizes="144px" className="object-cover object-top" />
+              <Image src={src} alt={`${title}, miniatura ${i + 1}`} fill sizes="144px" className="object-cover object-top" />
             </button>
           ))}
         </div>
