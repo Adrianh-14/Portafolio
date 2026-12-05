@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { saveProfile } from '@/app/admin/actions';
-import type { Profile } from '@/lib/types';
+import { SOCIAL_KEYS, type Profile } from '@/lib/types';
+import { SOCIAL_META } from '@/components/socials';
 import { ImageUploader } from './image-uploader';
 import { Card, Field, FormMessage, inputCls, SubmitButton, Toggle, useFormAction } from './ui';
 
@@ -46,7 +47,18 @@ export function ProfileForm({ profile }: { profile: Profile }) {
         </Field>
       </Card>
 
-      <Card title="Contacto y redes">
+      <Card title="Botón de WhatsApp" description="Aparece junto al formulario de contacto. Al tocarlo se abre WhatsApp con tu mensaje ya escrito. Si dejas el número vacío, el botón no se muestra.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Número de WhatsApp" hint="Con código de país si no es de RD, ej. +1 809 555 1234.">
+            <input name="whatsapp" type="tel" defaultValue={profile.whatsapp ?? ''} placeholder="809-555-1234" className={inputCls} />
+          </Field>
+          <Field label="Mensaje que se escribe solo">
+            <input name="whatsapp_message" defaultValue={profile.whatsapp_message ?? ''} placeholder="Hola Adrian, quiero cotizar un proyecto." className={inputCls} />
+          </Field>
+        </div>
+      </Card>
+
+      <Card title="Contacto y redes" description="Las redes con enlace salen como iconos en la sección de contacto. Deja vacías las que no uses.">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Correo público">
             <input name="email" type="email" defaultValue={profile.email} className={inputCls} />
@@ -54,8 +66,8 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           <Field label="Ubicación">
             <input name="location" defaultValue={profile.location} className={inputCls} />
           </Field>
-          {(['github', 'linkedin', 'x', 'instagram', 'website'] as const).map((k) => (
-            <Field key={k} label={k === 'website' ? 'Sitio web' : k === 'x' ? 'X (Twitter)' : k[0].toUpperCase() + k.slice(1)}>
+          {SOCIAL_KEYS.map((k) => (
+            <Field key={k} label={SOCIAL_META[k].label}>
               <input name={`socials.${k}`} type="url" defaultValue={profile.socials?.[k] ?? ''} placeholder="https://" className={inputCls} />
             </Field>
           ))}

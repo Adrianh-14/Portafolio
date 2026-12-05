@@ -15,6 +15,8 @@ const profile = {
     'Actualmente curso mis últimas materias para graduarme del ITLA. Tengo un año de experiencia en el sector financiero y me interesa aprender en más áreas para llevar mi carrera al siguiente nivel.',
   photo_tag: "ITLA '26",
   highlight: '1 año en el sector financiero',
+  whatsapp: '',
+  whatsapp_message: 'Hola Adrian, quiero cotizar un proyecto.',
   avatar_url: null,
   email: 'adrien1138@gmail.com',
   location: 'Santo Domingo, RD',

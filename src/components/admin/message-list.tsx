@@ -3,6 +3,7 @@
 import { useOptimistic, useState, useTransition } from 'react';
 import { deleteMessage, markMessageRead } from '@/app/admin/actions';
 import type { ContactMessage } from '@/lib/types';
+import { waNumber } from '@/lib/whatsapp';
 
 const fmt = new Intl.DateTimeFormat('es-DO', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Santo_Domingo' });
 
@@ -15,11 +16,6 @@ const PRIORITY_CLS: Record<string, string> = {
 
 type Filter = 'todas' | 'sin-leer';
 
-/** Número para wa.me: solo dígitos; los de 10 dígitos (809/829/849) se asumen de RD y llevan el 1 delante. */
-function whatsapp(phone: string) {
-  const digits = phone.replace(/\D/g, '');
-  return digits.length === 10 ? `1${digits}` : digits;
-}
 
 export function MessageList({ messages }: { messages: ContactMessage[] }) {
   const [, start] = useTransition();
@@ -123,7 +119,7 @@ export function MessageList({ messages }: { messages: ContactMessage[] }) {
               </a>
               {m.phone && (
                 <a
-                  href={`https://wa.me/${whatsapp(m.phone)}`}
+                  href={`https://wa.me/${waNumber(m.phone)}`}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => !m.read && toggleRead(m)}

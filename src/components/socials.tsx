@@ -1,21 +1,25 @@
-import type { Socials } from '@/lib/types';
-import { GithubIcon, GlobeIcon, InstagramIcon, LinkedinIcon, XIcon } from './icons';
+import { SOCIAL_KEYS, type Socials } from '@/lib/types';
+import { FacebookIcon, GithubIcon, GlobeIcon, InstagramIcon, LinkedinIcon, TiktokIcon, XIcon, YoutubeIcon } from './icons';
 
-const META = {
+export const SOCIAL_META = {
   github: { label: 'GitHub', Icon: GithubIcon },
   linkedin: { label: 'LinkedIn', Icon: LinkedinIcon },
-  x: { label: 'X', Icon: XIcon },
   instagram: { label: 'Instagram', Icon: InstagramIcon },
+  facebook: { label: 'Facebook', Icon: FacebookIcon },
+  tiktok: { label: 'TikTok', Icon: TiktokIcon },
+  youtube: { label: 'YouTube', Icon: YoutubeIcon },
+  x: { label: 'X', Icon: XIcon },
   website: { label: 'Sitio web', Icon: GlobeIcon },
 } as const;
 
-export function SocialLinks({ socials }: { socials: Socials }) {
-  const entries = (Object.keys(META) as (keyof typeof META)[]).filter((k) => socials[k]);
+/** Botones cuadrados con el logo de cada red que tenga enlace en el admin. */
+export function SocialLinks({ socials, className = '' }: { socials: Socials; className?: string }) {
+  const entries = SOCIAL_KEYS.filter((k) => socials[k]);
   if (!entries.length) return null;
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className={`flex flex-wrap gap-2 ${className}`}>
       {entries.map((k) => {
-        const { label, Icon } = META[k];
+        const { label, Icon } = SOCIAL_META[k];
         return (
           <li key={k}>
             <a
@@ -23,9 +27,10 @@ export function SocialLinks({ socials }: { socials: Socials }) {
               target="_blank"
               rel="noreferrer"
               aria-label={label}
-              className="grid size-10 place-items-center rounded-xl border border-line bg-glass text-dim transition hover:border-cyan/50 hover:text-cyan"
+              title={label}
+              className="grid size-11 place-items-center rounded-xl border border-line bg-[rgb(22_22_26/0.62)] text-dim transition hover:border-cyan/50 hover:text-cyan"
             >
-              <Icon />
+              <Icon width={18} height={18} />
             </a>
           </li>
         );

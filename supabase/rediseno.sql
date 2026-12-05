@@ -3,6 +3,8 @@
 
 alter table public.profile add column if not exists photo_tag text not null default '';
 alter table public.profile add column if not exists highlight text not null default '';
+alter table public.profile add column if not exists whatsapp text not null default '';
+alter table public.profile add column if not exists whatsapp_message text not null default 'Hola Adrian, quiero cotizar un proyecto.';
 alter table public.projects add column if not exists image_style text not null default 'desktop';
 alter table public.projects drop constraint if exists projects_image_style_check;
 alter table public.projects add constraint projects_image_style_check check (image_style in ('desktop', 'mobile'));
