@@ -1,6 +1,6 @@
 'use client';
 
-import { upload } from '@vercel/blob/client';
+import { uploadPresigned } from '@vercel/blob/client';
 import { useRef, useState } from 'react';
 
 type Props = {
@@ -28,7 +28,7 @@ export function ImageUploader({ value, onChange, folder, multiple = false, accep
       for (const [i, file] of list.entries()) {
         setBusy(`Subiendo ${i + 1} de ${list.length}...`);
         const safe = file.name.toLowerCase().replace(/[^a-z0-9.\-_]/g, '-');
-        const blob = await upload(`${folder}/${safe}`, file, { access: 'public', handleUploadUrl: '/api/upload' });
+        const blob = await uploadPresigned(`${folder}/${safe}`, file, { access: 'public', handleUploadUrl: '/api/upload' });
         uploaded.push(blob.url);
       }
       onChange(multiple ? [...value, ...uploaded] : uploaded);
