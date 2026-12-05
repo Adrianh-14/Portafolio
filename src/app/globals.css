@@ -11,7 +11,7 @@
   --color-body: #c9c9c4;
   --color-dim: #a3a39e;
   --color-mute: #8a8a85;
-  --color-faint: #5c5c60;
+  --color-faint: #86868b; /* contraste AA (≥4.5:1) sobre tarjetas */
   --color-cyan: #3ee6f0;
   --color-violet: #a78bfa;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

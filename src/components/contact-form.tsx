@@ -76,7 +76,7 @@ export function ContactForm() {
 
       <fieldset className="flex flex-col gap-2.5">
         <legend className="mb-2.5 text-[13px] text-dim">
-          ¿Qué necesitas? <span className="text-[#6B6B66]">(marca todas las que apliquen)</span>
+          ¿Qué necesitas? <span className="text-faint">(marca todas las que apliquen)</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {PROJECT_TYPES.map((t) => {
