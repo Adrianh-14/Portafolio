@@ -39,6 +39,7 @@ export async function adminGetMessages(): Promise<ContactMessage[]> {
     .limit(200);
   return ((data ?? []) as ContactMessage[]).map((m) => ({
     ...m,
+    phone: m.phone ?? '',
     project_types: m.project_types ?? [],
     budget: m.budget ?? '',
     timeline: m.timeline ?? '',

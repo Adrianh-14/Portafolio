@@ -67,6 +67,7 @@ export type ContactMessage = {
   id: string;
   name: string;
   email: string;
+  phone: string;
   message: string;
   project_types: string[];
   budget: string;

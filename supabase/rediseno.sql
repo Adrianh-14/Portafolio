@@ -14,6 +14,7 @@ alter table public.contact_messages add column if not exists project_types text[
 alter table public.contact_messages add column if not exists budget text not null default '';
 alter table public.contact_messages add column if not exists timeline text not null default '';
 alter table public.contact_messages add column if not exists priority text not null default '';
+alter table public.contact_messages add column if not exists phone text not null default '';
 alter table public.profile          enable row level security;
 alter table public.projects         enable row level security;
 alter table public.technologies     enable row level security;

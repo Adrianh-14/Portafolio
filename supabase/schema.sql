@@ -91,6 +91,7 @@ alter table public.contact_messages add column if not exists project_types text[
 alter table public.contact_messages add column if not exists budget text not null default '';
 alter table public.contact_messages add column if not exists timeline text not null default '';
 alter table public.contact_messages add column if not exists priority text not null default '';
+alter table public.contact_messages add column if not exists phone text not null default '';
 
 -- ---------------------------------------------------------
 -- Seguridad (RLS): el público solo puede LEER lo publicado.

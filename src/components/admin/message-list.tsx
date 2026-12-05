@@ -15,6 +15,12 @@ const PRIORITY_CLS: Record<string, string> = {
 
 type Filter = 'todas' | 'sin-leer';
 
+/** Número para wa.me: solo dígitos; los de 10 dígitos (809/829/849) se asumen de RD y llevan el 1 delante. */
+function whatsapp(phone: string) {
+  const digits = phone.replace(/\D/g, '');
+  return digits.length === 10 ? `1${digits}` : digits;
+}
+
 export function MessageList({ messages }: { messages: ContactMessage[] }) {
   const [, start] = useTransition();
   const [items, setItems] = useOptimistic(messages);
@@ -63,9 +69,16 @@ export function MessageList({ messages }: { messages: ContactMessage[] }) {
                   {!m.read && <span className="size-2 rounded-full bg-cyan" aria-label="Sin leer" />}
                   {m.name}
                 </p>
-                <a href={`mailto:${m.email}?subject=${encodeURIComponent('Re: tu proyecto')}`} className="text-sm text-cyan hover:underline">
-                  {m.email}
-                </a>
+                <div className="flex flex-wrap gap-x-4 text-sm">
+                  <a href={`mailto:${m.email}?subject=${encodeURIComponent('Re: tu proyecto')}`} className="text-cyan hover:underline">
+                    {m.email}
+                  </a>
+                  {m.phone && (
+                    <a href={`tel:${m.phone.replace(/[^\d+]/g, '')}`} className="text-fg/80 hover:underline">
+                      {m.phone}
+                    </a>
+                  )}
+                </div>
               </div>
               <div className="flex items-center gap-2">
                 {m.priority && <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${PRIORITY_CLS[m.priority] ?? PRIORITY_CLS.Media}`}>{m.priority}</span>}
@@ -108,6 +121,17 @@ export function MessageList({ messages }: { messages: ContactMessage[] }) {
               >
                 Responder por correo
               </a>
+              {m.phone && (
+                <a
+                  href={`https://wa.me/${whatsapp(m.phone)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => !m.read && toggleRead(m)}
+                  className="rounded-lg border border-[#25D366]/40 px-3 py-1.5 font-semibold text-[#25D366] hover:bg-[#25D366]/10"
+                >
+                  WhatsApp
+                </a>
+              )}
               <button onClick={() => toggleRead(m)} className="rounded-lg border border-line px-3 py-1.5 text-dim hover:text-fg">
                 {m.read ? 'Marcar como no leída' : 'Marcar como leída'}
               </button>
