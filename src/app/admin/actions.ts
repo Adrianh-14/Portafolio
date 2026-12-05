@@ -33,7 +33,7 @@ function changed() {
 /** Borra de Vercel Blob las imágenes que ya no se usan (ignora las de /public). */
 async function removeBlobs(urls: (string | null | undefined)[]) {
   const blobs = urls.filter((u): u is string => !!u && u.includes('.blob.vercel-storage.com'));
-  if (blobs.length && process.env.BLOB_READ_WRITE_TOKEN) {
+  if (blobs.length && (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID)) {
     await del(blobs).catch((e) => console.error('No se pudo borrar en Blob', e));
   }
 }

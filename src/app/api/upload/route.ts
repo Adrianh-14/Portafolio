@@ -1,28 +1,37 @@
-import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
+import { issueSignedToken } from '@vercel/blob';
+import { handleUploadPresigned, type HandleUploadPresignedBody } from '@vercel/blob/client';
 import { NextResponse } from 'next/server';
 import { getAdminUser } from '@/lib/auth';
 
-// Genera el token para que el navegador del admin suba directo a Vercel Blob.
+const ALLOWED = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/svg+xml', 'image/avif', 'application/pdf'];
+const MAX_BYTES = 10 * 1024 * 1024;
+
+// Da al navegador del admin una URL firmada para subir directo a Vercel Blob.
+// Funciona con el store conectado por OIDC (BLOB_STORE_ID) y también con BLOB_READ_WRITE_TOKEN.
 export async function POST(request: Request) {
-  const body = (await request.json()) as HandleUploadBody;
+  const body = (await request.json()) as HandleUploadPresignedBody;
   try {
-    const result = await handleUpload({
+    const result = await handleUploadPresigned({
       body,
       request,
-      onBeforeGenerateToken: async (pathname) => {
-        // Esta comprobación solo aplica al pedir el token (no al aviso de Vercel).
+      getSignedToken: async (pathname) => {
+        // Esta comprobación solo aplica al pedir la URL (no al aviso de Vercel).
         const user = await getAdminUser();
         if (!user) throw new Error('No autorizado');
         if (!/^(projects|profile|tech|docs)\//.test(pathname)) throw new Error('Ruta no permitida');
-        return {
-          allowedContentTypes: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/svg+xml', 'image/avif', 'application/pdf'],
-          maximumSizeInBytes: 10 * 1024 * 1024,
-          addRandomSuffix: true,
-        };
+        const token = await issueSignedToken({
+          pathname,
+          operations: ['put'],
+          allowedContentTypes: ALLOWED,
+          maximumSizeInBytes: MAX_BYTES,
+          validUntil: Date.now() + 10 * 60 * 1000,
+        });
+        return { token, urlOptions: { allowedContentTypes: ALLOWED, maximumSizeInBytes: MAX_BYTES, addRandomSuffix: true } };
       },
     });
     return NextResponse.json(result);
   } catch (error) {
+    console.error('Error en /api/upload', error);
     return NextResponse.json({ error: (error as Error).message }, { status: 400 });
   }
 }

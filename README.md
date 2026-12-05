@@ -13,7 +13,7 @@ Los cambios del admin aparecen en el sitio al guardar, sin redeploy.
 2. **Tablas**: en Supabase → *SQL Editor*, ejecuta [`supabase/schema.sql`](supabase/schema.sql) y luego [`supabase/seed.sql`](supabase/seed.sql). El seed carga tu perfil, tus proyectos (Mis Gustos Shop y KamilaRRHH) y tus tecnologías actuales.
    - ¿Ya habías corrido `schema.sql` y `seed.sql` antes del rediseño? Ejecuta solo [`supabase/rediseno.sql`](supabase/rediseno.sql): agrega las columnas nuevas (categoría del stack, campos del formulario, tipo de capturas) sin borrar nada.
 3. **Tu usuario admin**: en Supabase → *Authentication → Users → Add user*, crea tu correo y contraseña (marca *Auto confirm*). En *Authentication → Sign In / Providers* desactiva *Allow new users to sign up*.
-4. **Vercel Blob**: en Vercel, *Storage → Create → Blob* con acceso **público**, conéctalo al proyecto (agrega `BLOB_READ_WRITE_TOKEN`).
+4. **Vercel Blob**: en Vercel, *Storage → Create → Blob* con acceso **público**, conéctalo al proyecto. Vercel agrega `BLOB_STORE_ID` y `BLOB_WEBHOOK_PUBLIC_KEY` (o `BLOB_READ_WRITE_TOKEN` en stores antiguos); el código funciona con cualquiera de las dos formas.
 5. **ADMIN_EMAIL**: en Vercel → *Settings → Environment Variables*, agrega `ADMIN_EMAIL` con el correo del paso 3.
 6. Redeploy. Entra a `https://tu-dominio/admin`.
 
