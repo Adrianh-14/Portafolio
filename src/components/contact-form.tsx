@@ -32,7 +32,7 @@ export function ContactForm() {
         <div className="space-y-3">
           <p className="font-mono text-sm text-cyan">$ status: 200 OK</p>
           <p className="font-display text-3xl font-bold">{state.message}</p>
-          <p className="text-sm text-mute">Revisaré tu solicitud y te escribo al correo que dejaste.</p>
+          <p className="text-sm text-mute">Revisaré tu solicitud y te contacto por correo o WhatsApp.</p>
         </div>
       </div>
     );
@@ -49,14 +49,28 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="card flex flex-col gap-5 rounded-[28px] p-[22px] sm:p-8">
+      <label className={label}>
+        Nombre
+        <input name="name" required minLength={2} autoComplete="name" placeholder="Tu nombre" className={field} />
+      </label>
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className={label}>
-          Nombre
-          <input name="name" required minLength={2} autoComplete="name" placeholder="Tu nombre" className={field} />
-        </label>
         <label className={label}>
           Correo
           <input name="email" type="email" required autoComplete="email" placeholder="tu@correo.com" className={field} />
+        </label>
+        <label className={label}>
+          Teléfono / WhatsApp
+          <input
+            name="phone"
+            type="tel"
+            required
+            autoComplete="tel"
+            inputMode="tel"
+            pattern="\+?[0-9\s\(\)\.\-]{7,20}"
+            title="Solo números, espacios, guiones o + (ej. 809-555-1234)"
+            placeholder="809-555-1234"
+            className={field}
+          />
         </label>
       </div>
 

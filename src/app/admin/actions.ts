@@ -9,7 +9,7 @@ import { requireAdmin } from '@/lib/auth';
 import { PORTFOLIO_TAG } from '@/lib/data';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createSessionClient } from '@/lib/supabase/server';
-import { TECH_CATEGORIES, type TechCategory, type TechLevel } from '@/lib/types';
+import { SOCIAL_KEYS, TECH_CATEGORIES, type TechCategory, type TechLevel } from '@/lib/types';
 
 export type FormState = { ok: boolean; message: string } | null;
 
@@ -64,18 +64,17 @@ const profileSchema = z.object({
   bio: text(600),
   photo_tag: text(40),
   highlight: text(160),
+  whatsapp: z
+    .string()
+    .trim()
+    .refine((v) => v === '' || /^\+?[\d\s().-]{7,20}$/.test(v), 'WhatsApp: escribe solo el número (ej. 809-555-1234)'),
+  whatsapp_message: text(300),
   email: z.union([z.literal(''), z.email('Correo no válido')]),
   location: text(120),
   available: z.boolean(),
   avatar_url: url,
   cv_url: url,
-  socials: z.object({
-    github: url,
-    linkedin: url,
-    x: url,
-    instagram: url,
-    website: url,
-  }),
+  socials: z.object(Object.fromEntries(SOCIAL_KEYS.map((k) => [k, url])) as Record<(typeof SOCIAL_KEYS)[number], typeof url>),
   projects_title: text(120),
   projects_subtitle: text(300),
   stack_title: text(120),
@@ -90,13 +89,7 @@ export async function saveProfile(_prev: FormState, form: FormData): Promise<For
     const data = profileSchema.parse({
       ...raw,
       available: raw.available === 'on',
-      socials: {
-        github: raw['socials.github'] ?? '',
-        linkedin: raw['socials.linkedin'] ?? '',
-        x: raw['socials.x'] ?? '',
-        instagram: raw['socials.instagram'] ?? '',
-        website: raw['socials.website'] ?? '',
-      },
+      socials: Object.fromEntries(SOCIAL_KEYS.map((k) => [k, raw[`socials.${k}`] ?? ''])),
     });
     const socials = Object.fromEntries(Object.entries(data.socials).filter(([, v]) => v));
     const client = await db();

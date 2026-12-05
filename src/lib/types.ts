@@ -1,4 +1,5 @@
-export type Socials = Partial<Record<'github' | 'linkedin' | 'x' | 'instagram' | 'website', string>>;
+export const SOCIAL_KEYS = ['github', 'linkedin', 'instagram', 'facebook', 'tiktok', 'youtube', 'x', 'website'] as const;
+export type Socials = Partial<Record<(typeof SOCIAL_KEYS)[number], string>>;
 
 export type Profile = {
   full_name: string;
@@ -12,6 +13,10 @@ export type Profile = {
   photo_tag: string;
   /** Dato destacado en la tarjeta de color (p. ej. "1 año en el sector financiero"). */
   highlight: string;
+  /** Número de WhatsApp para el botón de contacto (con código de país). */
+  whatsapp: string;
+  /** Mensaje que se escribe solo al abrir el chat. */
+  whatsapp_message: string;
   avatar_url: string | null;
   email: string;
   location: string;
@@ -67,6 +72,7 @@ export type ContactMessage = {
   id: string;
   name: string;
   email: string;
+  phone: string;
   message: string;
   project_types: string[];
   budget: string;

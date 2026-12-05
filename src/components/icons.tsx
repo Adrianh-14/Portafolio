@@ -1,5 +1,5 @@
 import type { SVGProps } from 'react';
-import { siGithub, siInstagram, siX } from 'simple-icons';
+import { siFacebook, siGithub, siInstagram, siTiktok, siWhatsapp, siX, siYoutube } from 'simple-icons';
 
 const Brand = ({ path, ...p }: { path: string } & SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden {...p}>
@@ -10,6 +10,10 @@ const Brand = ({ path, ...p }: { path: string } & SVGProps<SVGSVGElement>) => (
 export const GithubIcon = (p: SVGProps<SVGSVGElement>) => <Brand path={siGithub.path} {...p} />;
 export const XIcon = (p: SVGProps<SVGSVGElement>) => <Brand path={siX.path} {...p} />;
 export const InstagramIcon = (p: SVGProps<SVGSVGElement>) => <Brand path={siInstagram.path} {...p} />;
+export const FacebookIcon = (p: SVGProps<SVGSVGElement>) => <Brand path={siFacebook.path} {...p} />;
+export const TiktokIcon = (p: SVGProps<SVGSVGElement>) => <Brand path={siTiktok.path} {...p} />;
+export const YoutubeIcon = (p: SVGProps<SVGSVGElement>) => <Brand path={siYoutube.path} {...p} />;
+export const WhatsappIcon = (p: SVGProps<SVGSVGElement>) => <Brand path={siWhatsapp.path} {...p} />;
 
 const Line = (props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props} />

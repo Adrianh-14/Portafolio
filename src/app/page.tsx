@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import { cacheLife } from 'next/cache';
 import { ContactForm } from '@/components/contact-form';
-import { ArrowUpRight, GithubIcon, LinkedinIcon } from '@/components/icons';
+import { ArrowUpRight, WhatsappIcon } from '@/components/icons';
+import { SocialLinks } from '@/components/socials';
 import { SiteNav } from '@/components/site-nav';
 import { EditorBackground } from '@/components/site/editor-background';
 import { BlurWords, NumberTicker, Reveal, RotatingText, SpotlightCard } from '@/components/site/motion-bits';
@@ -9,7 +10,7 @@ import { ProjectShowcase } from '@/components/site/project-showcase';
 import { StackGrid, TechBand } from '@/components/site/stack-grid';
 import { getPortfolio } from '@/lib/data';
 import { buildHtmlLines } from '@/lib/html-lines';
-import type { Socials } from '@/lib/types';
+import { waLink } from '@/lib/whatsapp';
 
 export default async function Home() {
   const portfolio = await getPortfolio();
@@ -18,6 +19,7 @@ export default async function Home() {
   const learning = technologies.filter((t) => t.level === 'aprendiendo');
   const roles = profile.role.split('|').map((r) => r.trim()).filter(Boolean);
   const nameWords = profile.full_name.split(' ').filter(Boolean);
+  const waHref = waLink(profile.whatsapp ?? '', profile.whatsapp_message);
   const initials = nameWords.slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
   return (
@@ -108,7 +110,7 @@ export default async function Home() {
                   {profile.email} ↗
                 </a>
               )}
-              <SocialSquares socials={profile.socials} />
+              <SocialLinks socials={profile.socials} />
             </div>
           </section>
 
@@ -161,7 +163,25 @@ export default async function Home() {
                   )}
                 </p>
               )}
-              <ContactList email={profile.email} location={profile.location} socials={profile.socials} />
+              {waHref && (
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 flex items-center justify-between gap-4 rounded-[20px] bg-[#25D366] px-[22px] py-[18px] font-semibold text-ink transition hover:brightness-110"
+                >
+                  <span className="flex items-center gap-3">
+                    <WhatsappIcon width={22} height={22} />
+                    <span>
+                      Escríbeme por WhatsApp
+                      <span className="block text-[13px] font-medium opacity-75">Cotiza tu proyecto directo conmigo</span>
+                    </span>
+                  </span>
+                  <ArrowUpRight width={18} height={18} className="shrink-0" />
+                </a>
+              )}
+              <ContactList email={profile.email} location={profile.location} />
+              <SocialLinks socials={profile.socials} />
             </div>
             <div className="min-w-0 lg:col-span-6">
               <ContactForm />
@@ -199,36 +219,14 @@ function Stat({ value, label }: { value: number; label: string }) {
   );
 }
 
-function SocialSquares({ socials }: { socials: Socials }) {
-  const items = [
-    socials.github && { href: socials.github, label: 'GitHub', Icon: GithubIcon },
-    socials.linkedin && { href: socials.linkedin, label: 'LinkedIn', Icon: LinkedinIcon },
-  ].filter(Boolean) as { href: string; label: string; Icon: typeof GithubIcon }[];
-  if (!items.length) return null;
-  return (
-    <div className="flex gap-2">
-      {items.map(({ href, label, Icon }) => (
-        <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="grid size-11 place-items-center rounded-xl border border-line text-dim transition hover:border-cyan/50 hover:text-cyan">
-          <Icon width={18} height={18} />
-        </a>
-      ))}
-    </div>
-  );
-}
 
-function ContactList({ email, location, socials }: { email: string; location: string; socials: Socials }) {
-  const handle = (url: string) => url.replace(/\/+$/, '').split('/').pop() ?? url;
+function ContactList({ email, location }: { email: string; location: string }) {
   const rows = [
     email && { label: 'correo', value: email, href: `mailto:${email}` },
-    socials.github && { label: 'github', value: handle(socials.github), href: socials.github },
-    socials.linkedin && { label: 'linkedin', value: handle(socials.linkedin), href: socials.linkedin },
-    socials.instagram && { label: 'instagram', value: handle(socials.instagram), href: socials.instagram },
-    socials.x && { label: 'x', value: handle(socials.x), href: socials.x },
-    socials.website && { label: 'web', value: socials.website.replace(/^https?:\/\//, ''), href: socials.website },
     location && { label: 'ubicación', value: `${location} · remoto` },
   ].filter(Boolean) as { label: string; value: string; href?: string }[];
   return (
-    <ul className="mt-3 flex flex-col rounded-[20px] border border-line-soft bg-[rgb(22_22_26/0.62)]">
+    <ul className="flex flex-col rounded-[20px] border border-line-soft bg-[rgb(22_22_26/0.62)]">
       {rows.map((r) => {
         const inner = (
           <>
