@@ -9,6 +9,7 @@ import { BlurWords, NumberTicker, Reveal, RotatingText, SpotlightCard } from '@/
 import { ProjectShowcase } from '@/components/site/project-showcase';
 import { StackGrid, TechBand } from '@/components/site/stack-grid';
 import { getPortfolio } from '@/lib/data';
+import { AREAS_TEXT, LEGAL_NAME, ROLE_TEXT } from '@/lib/identity';
 import { buildHtmlLines } from '@/lib/html-lines';
 import { waLink } from '@/lib/whatsapp';
 
@@ -53,6 +54,9 @@ export default async function Home() {
                   </>
                 )}
               </h1>
+              <p className="-mt-3 font-mono text-[13px] leading-relaxed text-dim sm:text-sm">
+                {ROLE_TEXT} en {AREAS_TEXT}
+              </p>
               {profile.bio && <p className="max-w-[560px] text-[17px] leading-relaxed text-body sm:text-[19px]">{profile.bio}</p>}
               <div className="flex flex-wrap gap-3">
                 <a href="#proyectos" className="rounded-[14px] bg-fg px-[26px] py-4 text-[15px] font-semibold text-ink transition hover:bg-cyan">
@@ -190,9 +194,10 @@ export default async function Home() {
         </main>
 
         <footer className="flex flex-wrap justify-between gap-4 border-t border-[#232326] pb-10 pt-7 text-[13px] text-mute">
-          <span>
-            © <CurrentYear /> {profile.full_name}
-          </span>
+          <p className="max-w-[640px]">
+            © <CurrentYear /> {LEGAL_NAME} (Adrian Hendrix Dev). {ROLE_TEXT} en {AREAS_TEXT}. Desarrollo páginas web,
+            sistemas y aplicaciones a medida para negocios de la zona este, de todo el país y en remoto.
+          </p>
           <span className="font-mono">Hecho con Next.js · Supabase · Vercel</span>
         </footer>
       </div>

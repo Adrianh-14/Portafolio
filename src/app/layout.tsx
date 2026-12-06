@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import { getPortfolio } from '@/lib/data';
+import { LEGAL_NAME, LOCAL_KEYWORDS, NAME_VARIANTS } from '@/lib/identity';
 import { jsonLd, SITE_URL, siteDescription, siteSchema, siteTitle } from '@/lib/site';
 import './globals.css';
 
@@ -12,29 +13,32 @@ export const viewport: Viewport = { themeColor: '#0a0a0b', colorScheme: 'dark' }
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile, technologies } = await getPortfolio();
-  const title = siteTitle(profile);
+  const title = siteTitle();
   const description = siteDescription(profile);
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: title, template: `%s | ${profile.full_name}` },
+    title: { default: title, template: `%s | ${LEGAL_NAME}` },
     description,
-    applicationName: profile.full_name,
-    authors: [{ name: profile.full_name, url: SITE_URL }],
-    creator: profile.full_name,
+    applicationName: LEGAL_NAME,
+    authors: [{ name: LEGAL_NAME, url: SITE_URL }],
+    creator: LEGAL_NAME,
     keywords: [
-      profile.full_name,
-      'desarrollador de software',
+      ...new Set([profile.full_name, ...NAME_VARIANTS]),
+      'desarrollador full stack',
+      'ingeniero de software',
       'portafolio',
-      'programador',
-      ...(profile.location ? [`desarrollador ${profile.location}`] : []),
+      ...LOCAL_KEYWORDS,
       ...technologies.filter((t) => t.level === 'domino').map((t) => t.name),
     ],
     alternates: { canonical: '/' },
     openGraph: {
       type: 'profile',
+      firstName: 'Adrián Hendrix',
+      lastName: 'de Jesús Rubio',
+      username: 'adrianhendrixdev',
       locale: 'es_DO',
       url: '/',
-      siteName: profile.full_name,
+      siteName: `${LEGAL_NAME} · Adrian Hendrix Dev`,
       title,
       description,
     },

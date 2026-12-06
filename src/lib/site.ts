@@ -1,3 +1,4 @@
+import { AREAS_TEXT, LEGAL_NAME, NAME_VARIANTS, ROLE_TEXT, SERVICE_AREAS } from '@/lib/identity';
 import type { Portfolio, Project } from '@/lib/types';
 
 /**
@@ -16,29 +17,66 @@ export const absoluteUrl = (path: string) => (/^https?:\/\//.test(path) ? path :
 /** Primer rol del perfil ("Software Engineer | Full-stack …" → "Software Engineer"). */
 export const primaryRole = (role: string) => role.split('|')[0]?.trim() || 'Desarrollador de software';
 
-export const siteTitle = (p: Portfolio['profile']) => `${p.full_name} | Desarrollador de software${p.location ? ` en ${p.location}` : ''}`;
+export const siteTitle = () => `${LEGAL_NAME} | Desarrollador Full Stack en Higüey y Punta Cana, RD`;
 
 export const siteDescription = (p: Portfolio['profile']) =>
-  p.bio ||
-  `Portafolio de ${p.full_name}: proyectos, tecnologías y contacto. Desarrollador de software${p.location ? ` en ${p.location}` : ''}.`;
+  `${LEGAL_NAME} (Adrian Hendrix Dev): ${ROLE_TEXT.toLowerCase()} en ${AREAS_TEXT}. ` +
+  (p.bio || 'Páginas web, sistemas y aplicaciones a medida. Mira mis proyectos y cotiza el tuyo.');
+
+const areaServed = () => SERVICE_AREAS.map((a) => ({ '@type': a.type, name: a.name }));
 
 /** Serializa JSON-LD evitando que un "<" cierre la etiqueta <script>. */
 export const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
 
 export function personSchema({ profile, technologies }: Portfolio) {
   const sameAs = Object.values(profile.socials ?? {}).filter(Boolean);
+  const alternateName = [...new Set([profile.full_name, ...NAME_VARIANTS])].filter((n) => n !== LEGAL_NAME);
   return {
     '@type': 'Person',
     '@id': `${SITE_URL}/#persona`,
-    name: profile.full_name,
+    name: LEGAL_NAME,
+    givenName: 'Adrián Hendrix',
+    familyName: 'de Jesús Rubio',
+    alternateName,
     url: SITE_URL,
-    jobTitle: primaryRole(profile.role),
-    description: profile.bio || undefined,
+    mainEntityOfPage: SITE_URL,
+    jobTitle: ['Desarrollador Full Stack', 'Ingeniero de Software', primaryRole(profile.role)],
+    description: `${ROLE_TEXT} en ${AREAS_TEXT}.${profile.bio ? ` ${profile.bio}` : ''}`,
     image: profile.avatar_url ? absoluteUrl(profile.avatar_url) : undefined,
-    address: profile.location ? { '@type': 'PostalAddress', addressLocality: profile.location } : undefined,
+    email: profile.email ? `mailto:${profile.email}` : undefined,
+    nationality: { '@type': 'Country', name: 'República Dominicana' },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Higüey',
+      addressRegion: 'La Altagracia',
+      addressCountry: 'DO',
+    },
+    homeLocation: { '@type': 'Place', name: AREAS_TEXT },
+    workLocation: areaServed().map((a) => ({ '@type': 'Place', name: a.name })),
     alumniOf: { '@type': 'EducationalOrganization', name: 'Instituto Tecnológico de Las Américas (ITLA)' },
-    knowsAbout: technologies.filter((t) => t.level === 'domino').map((t) => t.name),
+    knowsAbout: ['Desarrollo web', 'Desarrollo full stack', 'Ingeniería de software', ...technologies.filter((t) => t.level === 'domino').map((t) => t.name)],
+    knowsLanguage: ['es', 'en'],
     sameAs: sameAs.length ? sameAs : undefined,
+  };
+}
+
+/** Servicio profesional local: ayuda a salir en búsquedas tipo "desarrollador web en Punta Cana". */
+export function serviceSchema({ profile }: Portfolio) {
+  return {
+    '@type': 'ProfessionalService',
+    '@id': `${SITE_URL}/#servicio`,
+    name: `${LEGAL_NAME} · Desarrollo web y de software`,
+    alternateName: 'Adrian Hendrix Dev',
+    url: SITE_URL,
+    description: `Desarrollo de páginas web, sistemas y aplicaciones full stack a medida en ${AREAS_TEXT}. Trabajo también en remoto.`,
+    image: profile.avatar_url ? absoluteUrl(profile.avatar_url) : `${SITE_URL}/opengraph-image`,
+    email: profile.email || undefined,
+    telephone: profile.whatsapp ? `+${profile.whatsapp.replace(/\D/g, '')}` : undefined,
+    address: { '@type': 'PostalAddress', addressLocality: 'Higüey', addressRegion: 'La Altagracia', addressCountry: 'DO' },
+    areaServed: areaServed(),
+    founder: { '@id': `${SITE_URL}/#persona` },
+    serviceType: ['Desarrollo web', 'Desarrollo de software a medida', 'Aplicaciones full stack', 'E-commerce'],
+    priceRange: '$$',
   };
 }
 
@@ -83,12 +121,22 @@ export function siteSchema(portfolio: Portfolio) {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#sitio`,
         url: SITE_URL,
-        name: profile.full_name,
+        name: LEGAL_NAME,
+        alternateName: [...new Set(['Adrian Hendrix Dev', profile.full_name])].filter((n) => n !== LEGAL_NAME),
         description: siteDescription(profile),
         inLanguage: 'es',
         publisher: { '@id': `${SITE_URL}/#persona` },
       },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${SITE_URL}/#perfil`,
+        url: SITE_URL,
+        name: `${LEGAL_NAME} · Portafolio`,
+        inLanguage: 'es',
+        mainEntity: { '@id': `${SITE_URL}/#persona` },
+      },
       personSchema(portfolio),
+      serviceSchema(portfolio),
     ],
   };
 }
