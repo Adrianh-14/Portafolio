@@ -27,20 +27,3 @@ export const SERVICE_AREAS = [
   { type: 'AdministrativeArea', name: 'La Altagracia' },
   { type: 'Country', name: 'República Dominicana' },
 ] as const;
-
-export const AREAS_TEXT = 'Higüey, Punta Cana y La Altagracia, República Dominicana';
-
-export const ROLE_TEXT = 'Desarrollador full stack e ingeniero de software';
-
-export const LOCAL_KEYWORDS = [
-  'desarrollador full stack República Dominicana',
-  'desarrollador web Higüey',
-  'desarrollador web Punta Cana',
-  'desarrollador web La Altagracia',
-  'programador en Higüey',
-  'programador en Punta Cana',
-  'ingeniero en sistemas Higüey',
-  'ingeniero de software República Dominicana',
-  'desarrollo de páginas web Punta Cana',
-  'desarrollo de software a medida República Dominicana',
-];

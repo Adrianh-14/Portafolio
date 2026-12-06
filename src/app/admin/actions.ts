@@ -9,7 +9,8 @@ import { requireAdmin } from '@/lib/auth';
 import { PORTFOLIO_TAG } from '@/lib/data';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createSessionClient } from '@/lib/supabase/server';
-import { SOCIAL_KEYS, TECH_CATEGORIES, type TechCategory, type TechLevel } from '@/lib/types';
+import { PROFILE_I18N_FIELDS, PROJECT_I18N_FIELDS } from '@/lib/i18n/content';
+import { SOCIAL_KEYS, TECH_CATEGORIES, type TechCategory, type TechLevel, type TranslationMap } from '@/lib/types';
 
 export type FormState = { ok: boolean; message: string } | null;
 
@@ -20,6 +21,21 @@ function fail(e: unknown): FormState {
   if (e instanceof z.ZodError) return { ok: false, message: e.issues[0]?.message ?? 'Datos no válidos' };
   return { ok: false, message: (e as Error)?.message ?? 'Error inesperado' };
 }
+
+/** Junta los campos "tr.en.bio", "tr.pt.title"… en { en: { bio }, pt: { title } }. */
+function readTranslations(raw: Record<string, string>, allowed: readonly string[]): TranslationMap {
+  const out: TranslationMap = {};
+  for (const [name, value] of Object.entries(raw)) {
+    const m = /^tr\.(en|pt)\.(\w+)$/.exec(name);
+    const v = String(value ?? '').trim().slice(0, 8000);
+    if (!m || !v || !allowed.includes(m[2])) continue;
+    (out[m[1] as 'en' | 'pt'] ??= {})[m[2]] = v;
+  }
+  return out;
+}
+
+const NO_TR_COLUMN = 'Guardado, pero sin traducciones: falta correr supabase/idiomas.sql en Supabase.';
+const missingTrColumn = (e: { message?: string; code?: string } | null) => !!e && /translations/.test(e.message ?? '') && e.code !== '23505';
 
 async function db() {
   await requireAdmin();
@@ -94,15 +110,19 @@ export async function saveProfile(_prev: FormState, form: FormData): Promise<For
     const socials = Object.fromEntries(Object.entries(data.socials).filter(([, v]) => v));
     const client = await db();
     const { data: prev } = await client.from('profile').select('avatar_url, cv_url').eq('id', 1).maybeSingle();
-    const { error } = await client
-      .from('profile')
-      .upsert({ id: 1, ...data, socials, updated_at: new Date().toISOString() });
+    const row = { id: 1, ...data, socials, updated_at: new Date().toISOString() };
+    let note = 'Perfil guardado';
+    let { error } = await client.from('profile').upsert({ ...row, translations: readTranslations(raw, PROFILE_I18N_FIELDS) });
+    if (missingTrColumn(error)) {
+      ({ error } = await client.from('profile').upsert(row));
+      note = NO_TR_COLUMN;
+    }
     if (error) throw error;
     if (prev) {
       await removeBlobs([prev.avatar_url !== data.avatar_url ? prev.avatar_url : null, prev.cv_url !== data.cv_url ? prev.cv_url : null]);
     }
     changed();
-    return { ok: true, message: 'Perfil guardado' };
+    return { ok: true, message: note };
   } catch (e) {
     return fail(e);
   }
@@ -146,7 +166,11 @@ export async function saveProject(_prev: FormState, form: FormData): Promise<For
       published: raw.published === 'on',
     });
     const client = await db();
-    const { id: projectId, ...fields } = data;
+    const { id: projectId, ...base } = data;
+    const translations = readTranslations(raw, PROJECT_I18N_FIELDS);
+    let fields: typeof base & { translations?: TranslationMap } = { ...base, translations };
+    const { error: probe } = await client.from('projects').select('translations').limit(1);
+    if (missingTrColumn(probe)) fields = base;
 
     if (projectId) {
       const { data: prev } = await client.from('projects').select('images').eq('id', projectId).single();

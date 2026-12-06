@@ -1,7 +1,20 @@
 import type { MetadataRoute } from 'next';
 import { cacheLife, cacheTag } from 'next/cache';
 import { getPortfolio, PORTFOLIO_TAG } from '@/lib/data';
-import { absoluteUrl, SITE_URL } from '@/lib/site';
+import { LOCALES, localePath, type Locale } from '@/lib/i18n/config';
+import { SERVICES } from '@/lib/i18n/services';
+import { absoluteUrl } from '@/lib/site';
+
+type Entry = MetadataRoute.Sitemap[number];
+
+/** Una entrada por idioma, cada una con sus alternativas hreflang. */
+function localized(pathFor: (l: Locale) => string, extra: Omit<Entry, 'url'>): Entry[] {
+  const languages = {
+    ...Object.fromEntries(LOCALES.map((l) => [l, absoluteUrl(localePath(l, pathFor(l)))])),
+    'x-default': absoluteUrl(localePath('es', pathFor('es'))),
+  };
+  return LOCALES.map((l) => ({ ...extra, url: absoluteUrl(localePath(l, pathFor(l))), alternates: { languages } }));
+}
 
 // Se regenera cuando guardas algo en el admin (mismo tag que el contenido).
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -10,21 +23,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   cacheLife('max');
 
   const { profile, projects } = await getPortfolio();
-  const now = new Date();
+  const lastModified = new Date();
   return [
-    {
-      url: SITE_URL,
-      lastModified: now,
+    ...localized(() => '/', {
+      lastModified,
       changeFrequency: 'monthly',
       priority: 1,
       images: profile.avatar_url ? [absoluteUrl(profile.avatar_url)] : undefined,
-    },
-    ...projects.map((p) => ({
-      url: `${SITE_URL}/proyectos/${p.slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-      images: p.images.map(absoluteUrl),
-    })),
+    }),
+    ...localized(() => '/servicios', { lastModified, changeFrequency: 'monthly', priority: 0.9 }),
+    ...SERVICES.flatMap((s) => localized((l) => `/servicios/${s[l].slug}`, { lastModified, changeFrequency: 'monthly', priority: 0.9 })),
+    ...projects.flatMap((p) =>
+      localized(() => `/proyectos/${p.slug}`, { lastModified, changeFrequency: 'monthly', priority: 0.7, images: p.images.map(absoluteUrl) }),
+    ),
   ];
 }

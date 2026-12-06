@@ -1,12 +1,16 @@
 import Link from 'next/link';
+import { LangSwitcher } from '@/components/lang-switcher';
+import { localePath, type Locale, type LocalizedPaths } from '@/lib/i18n/config';
+import { getDictionary } from '@/lib/i18n/dictionaries';
 
-const LINKS = [
-  ['#proyectos', 'Proyectos'],
-  ['#stack', 'Stack'],
-  ['#contacto', 'Contacto'],
-] as const;
-
-export function SiteNav({ name, avatarUrl }: { name: string; avatarUrl: string | null }) {
+export function SiteNav({ name, avatarUrl, lang, paths }: { name: string; avatarUrl: string | null; lang: Locale; paths: LocalizedPaths }) {
+  const d = getDictionary(lang).nav;
+  const links = [
+    [localePath(lang, '/servicios'), d.services],
+    [localePath(lang, '/#proyectos'), d.projects],
+    [localePath(lang, '/#stack'), d.stack],
+    [localePath(lang, '/#contacto'), d.contact],
+  ] as const;
   const words = name.split(' ');
   const short = words.slice(0, 2).join(' ');
   const initials = words
@@ -16,7 +20,7 @@ export function SiteNav({ name, avatarUrl }: { name: string; avatarUrl: string |
     .toUpperCase();
   return (
     <nav className="flex flex-wrap items-center justify-between gap-4 py-7">
-      <Link href="/" className="flex items-center gap-3">
+      <Link href={localePath(lang)} className="flex items-center gap-3">
         {avatarUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={avatarUrl} alt="" className="size-10 rounded-[10px] object-cover" />
@@ -25,18 +29,21 @@ export function SiteNav({ name, avatarUrl }: { name: string; avatarUrl: string |
         )}
         <span className="font-display text-[15px] font-semibold">{short}</span>
       </Link>
-      <ul className="hidden gap-7 text-sm text-dim sm:flex">
-        {LINKS.map(([href, label]) => (
+      <ul className="hidden gap-7 text-sm text-dim md:flex">
+        {links.map(([href, label]) => (
           <li key={href}>
-            <Link href={`/${href}`} className="transition hover:text-cyan">
+            <Link href={href} className="transition hover:text-cyan">
               {label}
             </Link>
           </li>
         ))}
       </ul>
-      <Link href="/#contacto" className="rounded-full bg-cyan px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110">
-        Hablemos
-      </Link>
+      <div className="flex items-center gap-3">
+        <LangSwitcher current={lang} paths={paths} label={d.language} />
+        <Link href={localePath(lang, '/#contacto')} className="hidden rounded-full bg-cyan sm:inline-block px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110">
+          {d.cta}
+        </Link>
+      </div>
     </nav>
   );
 }

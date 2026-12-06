@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import { deleteProject, saveProject } from '@/app/admin/actions';
 import type { Project } from '@/lib/types';
 import { ImageUploader } from './image-uploader';
+import { TranslationFields } from './translation-fields';
 import { Card, Field, FormMessage, inputCls, SubmitButton, Toggle, useFormAction } from './ui';
 
 const slugify = (s: string) =>
@@ -70,6 +71,20 @@ export function ProjectForm({ project, justSaved }: { project?: Project; justSav
         <Field label="Tags" hint="Separados por coma. Los 3 primeros van junto al número; el resto como etiquetas.">
           <input name="tags" defaultValue={project?.tags.join(', ')} className={inputCls} />
         </Field>
+      </Card>
+
+      <Card
+        title="Traducciones (inglés y portugués)"
+        description="Para la versión del sitio en inglés y en portugués. Si dejas un campo vacío se muestra el texto en español."
+      >
+        <TranslationFields
+          values={project?.translations}
+          fields={[
+            { key: 'title', label: 'Título', es: project?.title },
+            { key: 'summary', label: 'Resumen', multiline: true, es: project?.summary },
+            { key: 'description', label: 'Descripción completa', multiline: true, es: project?.description },
+          ]}
+        />
       </Card>
 
       <Card title="Enlaces">

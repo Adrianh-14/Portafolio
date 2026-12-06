@@ -26,6 +26,7 @@ create table if not exists public.profile (
   stack_subtitle text not null default '',
   contact_title text not null default '',
   contact_subtitle text not null default '',
+  translations  jsonb not null default '{}'::jsonb,
   updated_at    timestamptz not null default now()
 );
 
@@ -43,6 +44,7 @@ create table if not exists public.projects (
   featured    boolean not null default false,
   published   boolean not null default true,
   sort_order  int not null default 0,
+  translations jsonb not null default '{}'::jsonb,
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );

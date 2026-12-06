@@ -6,12 +6,12 @@ const esc = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').re
  * El HTML "de mentira" que se escribe en el fondo mientras bajas.
  * Se arma con tus datos reales, así siempre coincide con lo que se ve en la página.
  */
-export function buildHtmlLines({ profile, projects, technologies }: Portfolio): string[] {
+export function buildHtmlLines({ profile, projects, technologies }: Portfolio, lang = 'es'): string[] {
   const role = profile.role.split('|')[0]?.trim() ?? '';
   const bio = wrap(profile.bio, 46);
   const L: string[] = [
     '<!DOCTYPE html>',
-    '<html lang="es">',
+    `<html lang="${lang}">`,
     '<head>',
     '  <meta charset="UTF-8">',
     '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',

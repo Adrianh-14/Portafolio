@@ -5,6 +5,7 @@ import { saveProfile } from '@/app/admin/actions';
 import { SOCIAL_KEYS, type Profile } from '@/lib/types';
 import { SOCIAL_META } from '@/components/socials';
 import { ImageUploader } from './image-uploader';
+import { TranslationFields } from './translation-fields';
 import { Card, Field, FormMessage, inputCls, SubmitButton, Toggle, useFormAction } from './ui';
 
 export function ProfileForm({ profile }: { profile: Profile }) {
@@ -98,6 +99,30 @@ export function ProfileForm({ profile }: { profile: Profile }) {
             <input name="contact_subtitle" defaultValue={profile.contact_subtitle} className={inputCls} />
           </Field>
         </div>
+      </Card>
+
+      <Card
+        title="Traducciones (inglés y portugués)"
+        description="El sitio se muestra en español, inglés o portugués según el navegador de cada visitante. Escribe aquí tus textos en esos idiomas. Si dejas un campo vacío se usa una traducción automática de los textos iniciales o, si no hay, el texto en español."
+      >
+        <TranslationFields
+          values={profile.translations}
+          fields={[
+            { key: 'bio', label: 'Presentación corta', multiline: true, es: profile.bio },
+            { key: 'role', label: 'Roles (separados por |)', es: profile.role },
+            { key: 'badge', label: 'Disponibilidad', es: profile.badge },
+            { key: 'highlight', label: 'Dato destacado', es: profile.highlight },
+            { key: 'photo_tag', label: 'Etiqueta de la foto', es: profile.photo_tag },
+            { key: 'location', label: 'Ubicación', es: profile.location },
+            { key: 'whatsapp_message', label: 'Mensaje de WhatsApp', es: profile.whatsapp_message },
+            { key: 'stack_title', label: 'Stack: título', es: profile.stack_title },
+            { key: 'stack_subtitle', label: 'Stack: subtítulo', es: profile.stack_subtitle },
+            { key: 'projects_title', label: 'Proyectos: título', es: profile.projects_title },
+            { key: 'projects_subtitle', label: 'Proyectos: subtítulo', es: profile.projects_subtitle },
+            { key: 'contact_title', label: 'Contacto: título', es: profile.contact_title },
+            { key: 'contact_subtitle', label: 'Contacto: texto', multiline: true, es: profile.contact_subtitle },
+          ]}
+        />
       </Card>
 
       <div className="sticky bottom-4 flex items-center gap-4 rounded-2xl border border-line bg-ink-2/90 p-3 backdrop-blur">

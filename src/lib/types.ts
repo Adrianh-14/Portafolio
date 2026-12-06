@@ -29,7 +29,11 @@ export type Profile = {
   stack_subtitle: string;
   contact_title: string;
   contact_subtitle: string;
+  /** Traducciones opcionales ({ en: { bio: '…' }, pt: { … } }). Columna de supabase/idiomas.sql. */
+  translations?: TranslationMap | null;
 };
+
+export type TranslationMap = Partial<Record<'en' | 'pt', Partial<Record<string, string>>>>;
 
 export type Project = {
   id?: string;
@@ -46,6 +50,7 @@ export type Project = {
   featured: boolean;
   published: boolean;
   sort_order: number;
+  translations?: TranslationMap | null;
 };
 
 export type ImageStyle = 'desktop' | 'mobile';

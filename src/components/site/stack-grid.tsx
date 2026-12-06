@@ -5,26 +5,28 @@ import { useState } from 'react';
 import { TechIcon } from '@/components/tech-icon';
 import { TECH_CATEGORIES, type TechCategory, type Technology } from '@/lib/types';
 
-type Filter = 'Todo' | TechCategory;
+type Filter = 'all' | TechCategory;
+
+export type StackLabels = { all: string; mastered: string; learning: string; categories: Record<TechCategory, string> };
 
 /** Cuadrícula del stack con filtros por categoría. */
-export function StackGrid({ technologies }: { technologies: Technology[] }) {
-  const [filter, setFilter] = useState<Filter>('Todo');
+export function StackGrid({ technologies, labels }: { technologies: Technology[]; labels: StackLabels }) {
+  const [filter, setFilter] = useState<Filter>('all');
   const present = TECH_CATEGORIES.filter((c) => technologies.some((t) => t.category === c));
-  const shown = technologies.filter((t) => filter === 'Todo' || t.category === filter);
+  const shown = technologies.filter((t) => filter === 'all' || t.category === filter);
 
   return (
     <>
       {present.length > 1 && (
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
-          {(['Todo', ...present] as Filter[]).map((c) => (
+        <div className="flex flex-wrap gap-2" role="group" aria-label={labels.all}>
+          {(['all', ...present] as Filter[]).map((c) => (
             <button
               key={c}
               onClick={() => setFilter(c)}
               aria-pressed={filter === c}
               className={`rounded-full border border-line px-[18px] py-2.5 text-sm transition ${filter === c ? 'bg-fg text-ink' : 'hover:border-white/30'}`}
             >
-              {c}
+              {c === 'all' ? labels.all : labels.categories[c]}
             </button>
           ))}
         </div>
@@ -52,10 +54,10 @@ export function StackGrid({ technologies }: { technologies: Technology[] }) {
                 <div className="flex items-center justify-between gap-2">
                   <span className="truncate text-[15px] font-semibold">{t.name}</span>
                   <span className="font-mono text-[11px]" style={{ color: t.level === 'domino' ? 'var(--color-mute)' : 'var(--color-cyan)' }}>
-                    {t.level === 'domino' ? 'Domino' : 'Aprendo'}
+                    {t.level === 'domino' ? labels.mastered : labels.learning}
                   </span>
                 </div>
-                <span className="-mt-2 font-mono text-[11px] text-faint">{t.category}</span>
+                <span className="-mt-2 font-mono text-[11px] text-faint">{labels.categories[t.category] ?? t.category}</span>
               </motion.li>
             );
           })}

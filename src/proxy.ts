@@ -1,8 +1,82 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { DEFAULT_LOCALE, hasLocale, LOCALE_COOKIE, localePath, SEGMENT_TO_FOLDER, type Locale } from '@/lib/i18n/config';
+
+export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith('/admin')) return adminProxy(request);
+  return localeProxy(request);
+}
+
+// ---------------- Idiomas ----------------
+
+const BOTS = /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|whatsapp|telegram|twitter|linkedin|lighthouse|pagespeed|semrush|ahrefs|preview/i;
+const ASSET = /^(opengraph|twitter)-image/;
+
+/** Idioma preferido según Accept-Language. Idiomas no soportados → inglés. */
+function preferred(header: string | null): Locale {
+  const langs = (header ?? '')
+    .split(',')
+    .map((part) => {
+      const [tag, q] = part.trim().split(';q=');
+      return { lang: tag.toLowerCase().split('-')[0], q: q ? Number(q) : 1 };
+    })
+    .filter((l) => l.lang && l.lang !== '*')
+    .sort((a, b) => b.q - a.q);
+  if (!langs.length) return DEFAULT_LOCALE;
+  return (langs.find((l) => hasLocale(l.lang))?.lang as Locale | undefined) ?? 'en';
+}
+
+/**
+ * "/" y rutas sin prefijo son español (se reescriben a /es por dentro).
+ * /en y /pt se sirven tal cual. Las carpetas internas tienen nombre en español,
+ * así que /en/projects/x → /en/proyectos/x. A los visitantes nuevos con el
+ * navegador en otro idioma se les manda una vez a su versión; los buscadores nunca
+ * se redirigen, para que Google indexe cada idioma en su URL.
+ */
+function localeProxy(request: NextRequest) {
+  const url = request.nextUrl;
+  const parts = url.pathname.split('/').filter(Boolean);
+  const last = parts.at(-1) ?? '';
+
+  // /es/... → versión sin prefijo (la canónica)
+  if (parts[0] === DEFAULT_LOCALE && !ASSET.test(last)) {
+    const target = url.clone();
+    target.pathname = `/${parts.slice(1).join('/')}`;
+    return NextResponse.redirect(target, 308);
+  }
+
+  let lang: Locale = DEFAULT_LOCALE;
+  let rest = parts;
+  if (parts[0] && hasLocale(parts[0])) {
+    lang = parts[0];
+    rest = parts.slice(1);
+  } else if (request.method === 'GET' && !ASSET.test(last)) {
+    const saved = request.cookies.get(LOCALE_COOKIE)?.value;
+    const isBot = BOTS.test(request.headers.get('user-agent') ?? '');
+    const wanted = saved && hasLocale(saved) ? saved : isBot ? DEFAULT_LOCALE : preferred(request.headers.get('accept-language'));
+    if (wanted !== DEFAULT_LOCALE) {
+      const internal = [SEGMENT_TO_FOLDER[rest[0]] ?? rest[0], ...rest.slice(1)].filter(Boolean).join('/');
+      const target = url.clone();
+      target.pathname = localePath(wanted, `/${internal}`);
+      const res = NextResponse.redirect(target, 307);
+      res.cookies.set(LOCALE_COOKIE, wanted, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' });
+      res.headers.set('Vary', 'Accept-Language, Cookie');
+      return res;
+    }
+  }
+
+  if (rest[0] && SEGMENT_TO_FOLDER[rest[0]]) rest = [SEGMENT_TO_FOLDER[rest[0]], ...rest.slice(1)];
+  const target = url.clone();
+  target.pathname = `/${[lang, ...rest].join('/')}`;
+  const res = NextResponse.rewrite(target);
+  res.headers.set('Vary', 'Accept-Language, Cookie');
+  return res;
+}
+
+// ---------------- Admin ----------------
 
 // Refresca la sesión de Supabase y protege /admin.
-export async function proxy(request: NextRequest) {
+async function adminProxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY;
   const isLogin = request.nextUrl.pathname.startsWith('/admin/login');
@@ -32,5 +106,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  // Todo menos archivos internos, la API y archivos con extensión (imágenes, robots.txt, sitemap.xml…).
+  matcher: ['/((?!_next/|api/|.*\\.[a-zA-Z0-9]+$).*)'],
 };

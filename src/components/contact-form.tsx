@@ -4,6 +4,8 @@ import confetti from 'canvas-confetti';
 import { startTransition, useActionState, useEffect, useState, type FormEvent } from 'react';
 import { sendContact, type ContactState } from '@/app/_actions/contact';
 import { BUDGETS, PRIORITIES, PROJECT_TYPES, TIMELINES } from '@/lib/contact-options';
+import type { Locale } from '@/lib/i18n/config';
+import type { Dictionary } from '@/lib/i18n/dictionaries';
 
 const field =
   'w-full rounded-xl border border-line bg-[rgb(8_8_10/0.7)] p-3.5 text-[15px] text-fg outline-none transition placeholder:text-faint focus:border-cyan/60 focus:ring-2 focus:ring-cyan/20';
@@ -17,7 +19,8 @@ function celebrate() {
   setTimeout(() => confetti({ particleCount: 60, angle: 120, spread: 60, origin: { x: 1, y: 0.75 }, colors }), 300);
 }
 
-export function ContactForm() {
+export function ContactForm({ lang, t }: { lang: Locale; t: Dictionary['form'] }) {
+  const o = (v: string) => t.options[v] ?? v;
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContact, null);
   const [types, setTypes] = useState<string[]>(['Sitio web']);
   const [priority, setPriority] = useState<string>('Media');
@@ -32,7 +35,7 @@ export function ContactForm() {
         <div className="space-y-3">
           <p className="font-mono text-sm text-cyan">$ status: 200 OK</p>
           <p className="font-display text-3xl font-bold">{state.message}</p>
-          <p className="text-sm text-mute">Revisaré tu solicitud y te contacto por correo o WhatsApp.</p>
+          <p className="text-sm text-mute">{t.sentNote}</p>
         </div>
       </div>
     );
@@ -49,17 +52,18 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="card flex flex-col gap-5 rounded-[28px] p-[22px] sm:p-8">
+      <input type="hidden" name="lang" value={lang} />
       <label className={label}>
-        Nombre
-        <input name="name" required minLength={2} autoComplete="name" placeholder="Tu nombre" className={field} />
+        {t.name}
+        <input name="name" required minLength={2} autoComplete="name" placeholder={t.namePh} className={field} />
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className={label}>
-          Correo
-          <input name="email" type="email" required autoComplete="email" placeholder="tu@correo.com" className={field} />
+          {t.email}
+          <input name="email" type="email" required autoComplete="email" placeholder={t.emailPh} className={field} />
         </label>
         <label className={label}>
-          Teléfono / WhatsApp
+          {t.phone}
           <input
             name="phone"
             type="tel"
@@ -67,7 +71,7 @@ export function ContactForm() {
             autoComplete="tel"
             inputMode="tel"
             pattern="\+?[0-9\s\(\)\.\-]{7,20}"
-            title="Solo números, espacios, guiones o + (ej. 809-555-1234)"
+            title={t.phoneTitle}
             placeholder="809-555-1234"
             className={field}
           />
@@ -76,7 +80,7 @@ export function ContactForm() {
 
       <fieldset className="flex flex-col gap-2.5">
         <legend className="mb-2.5 text-[13px] text-dim">
-          ¿Qué necesitas? <span className="text-faint">(marca todas las que apliquen)</span>
+          {t.need} <span className="text-faint">{t.needHint}</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {PROJECT_TYPES.map((t) => {
@@ -88,7 +92,7 @@ export function ContactForm() {
               >
                 <input type="checkbox" name="project_types" value={t} checked={on} onChange={() => toggle(t)} className="sr-only" />
                 <span className={`inline-block size-3.5 rounded border-[1.5px] ${on ? 'border-cyan bg-cyan' : 'border-line'}`} />
-                {t}
+                {o(t)}
               </label>
             );
           })}
@@ -97,31 +101,35 @@ export function ContactForm() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         <label className={label}>
-          Presupuesto (USD)
+          {t.budget}
           <select name="budget" required defaultValue="" className={field}>
             <option value="" disabled>
-              Selecciona un rango
+              {t.budgetPh}
             </option>
             {BUDGETS.map((b) => (
-              <option key={b}>{b}</option>
+              <option key={b} value={b}>
+                {o(b)}
+              </option>
             ))}
           </select>
         </label>
         <label className={label}>
-          ¿Para cuándo lo necesitas?
+          {t.timeline}
           <select name="timeline" required defaultValue="" className={field}>
             <option value="" disabled>
-              Selecciona un plazo
+              {t.timelinePh}
             </option>
             {TIMELINES.map((b) => (
-              <option key={b}>{b}</option>
+              <option key={b} value={b}>
+                {o(b)}
+              </option>
             ))}
           </select>
         </label>
       </div>
 
       <fieldset>
-        <legend className="mb-2.5 text-[13px] text-dim">Prioridad</legend>
+        <legend className="mb-2.5 text-[13px] text-dim">{t.priority}</legend>
         <div className="grid grid-cols-4 gap-1.5 rounded-[14px] border border-line bg-[rgb(8_8_10/0.7)] p-[5px]">
           {PRIORITIES.map((p) => {
             const on = priority === p;
@@ -131,7 +139,7 @@ export function ContactForm() {
                 className={`cursor-pointer rounded-[10px] px-1.5 py-[11px] text-center text-sm font-semibold transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-cyan/40 ${on ? (p === 'Urgente' ? 'bg-[#FF7A45] text-ink' : 'bg-fg text-ink') : 'text-dim hover:text-fg'}`}
               >
                 <input type="radio" name="priority" value={p} checked={on} onChange={() => setPriority(p)} className="sr-only" />
-                {p}
+                {o(p)}
               </label>
             );
           })}
@@ -139,13 +147,13 @@ export function ContactForm() {
       </fieldset>
 
       <label className={label}>
-        Cuéntame del proyecto
+        {t.message}
         <textarea
           name="message"
           required
           minLength={10}
           rows={4}
-          placeholder="¿Qué quieres construir, para quién y qué problema resuelve?"
+          placeholder={t.messagePh}
           className={`${field} resize-y`}
         />
       </label>
@@ -157,9 +165,9 @@ export function ContactForm() {
         </p>
       )}
       <button disabled={pending} className="shimmer rounded-[14px] bg-cyan p-4 text-[15px] font-semibold text-ink transition hover:brightness-110 disabled:opacity-60">
-        {pending ? 'Enviando…' : 'Enviar solicitud'}
+        {pending ? t.sending : t.send}
       </button>
-      <p className="text-center font-mono text-xs text-mute">Tu solicitud me llega directo al panel.</p>
+      <p className="text-center font-mono text-xs text-mute">{t.note}</p>
     </form>
   );
 }
