@@ -95,7 +95,8 @@ async function adminProxy(request: NextRequest) {
     },
   });
 
-  const { data } = await supabase.auth.getUser();
+  // Si Supabase no responde, se trata como sesión cerrada en lugar de dar un 500.
+  const { data } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
 
   if (!data.user && !isLogin) {
     const loginUrl = request.nextUrl.clone();
