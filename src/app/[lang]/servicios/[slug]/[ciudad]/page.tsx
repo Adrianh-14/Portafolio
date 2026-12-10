@@ -105,7 +105,7 @@ async function LocalServiceContent({ params }: { params: Promise<{ lang: string;
   return (
     <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
-      <SiteNav name={profile.full_name} avatarUrl={profile.avatar_url} lang="es" paths={{ ...pathsFor(() => `/servicios/${t.slug}`), es: path }} />
+      <SiteNav name={profile.full_name} avatarUrl={profile.avatar_url} lang="es" paths={{ ...pathsFor((l) => `/servicios/${service[l].slug}`), es: path }} />
       <main className="space-y-16 pb-20 pt-6">
         <nav aria-label="breadcrumb" className="font-mono text-xs text-mute">
           <Link href="/" className="hover:text-cyan">{d.services.home}</Link> /{' '}
