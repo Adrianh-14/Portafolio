@@ -3,13 +3,27 @@ import type { Locale } from './config';
 /** Textos fijos de la interfaz. El contenido editable (bio, proyectos…) va en content.ts. */
 const es = {
   meta: {
-    title: 'Adrián Hendrix de Jesús Rubio | Desarrollador Full Stack en Higüey y Punta Cana, RD',
-    role: 'Desarrollador full stack e ingeniero de software',
+    title: 'Programador y desarrollador de software en Higüey y Punta Cana | Adrián Hendrix de Jesús Rubio',
+    role: 'Programador full stack e ingeniero de software',
     areas: 'Higüey, Punta Cana y La Altagracia, República Dominicana',
     description:
-      'Desarrollador full stack independiente en Higüey, Punta Cana y La Altagracia, República Dominicana. Desarrollo software a medida, páginas web, aplicaciones web, sistemas de gestión y tiendas online para negocios de RD y de otros países.',
+      'Programador, desarrollador e ingeniero de software en Higüey y Punta Cana: programación de sistemas, aplicaciones, páginas web, sistemas de facturación e inventario, tiendas online y software a medida para negocios de La Altagracia y toda República Dominicana. Trato directo y precio cerrado.',
     keywords: [
       'desarrollador full stack República Dominicana',
+      'programador Higüey',
+      'programador Punta Cana',
+      'programador en República Dominicana',
+      'desarrollador de software Higüey',
+      'desarrollador Punta Cana',
+      'ingeniero en sistemas Punta Cana',
+      'ingeniero de software Punta Cana',
+      'programación Higüey',
+      'desarrollador full stack Higüey',
+      'diseño de páginas web Higüey',
+      'diseño de páginas web Punta Cana',
+      'desarrollo de páginas web Higüey',
+      'hacer una página web en Higüey',
+      'ingeniero de software Higüey',
       'desarrollador web Higüey',
       'desarrollador en Higüey',
       'desarrollo de software Higüey',
@@ -51,10 +65,10 @@ const es = {
     subtitle: 'Trabajo directo conmigo, sin intermediarios: un desarrollador full stack que se encarga de todo, desde la idea hasta la puesta en producción.',
     seeAll: 'Ver todos los servicios',
     more: 'Ver detalles',
-    hubTitle: 'Desarrollador de software en Higüey, Punta Cana y toda República Dominicana',
+    hubTitle: 'Programador y desarrollador de software en Higüey, Punta Cana y toda República Dominicana',
     hubIntro:
-      'Soy Adrián Hendrix de Jesús Rubio, desarrollador full stack independiente con base en Higüey, La Altagracia. Construyo software a medida, páginas y aplicaciones web para negocios de Higüey, Punta Cana, Bávaro y el resto del país, y también para clientes de otros países en remoto. Trabajas directamente conmigo: hablas con la persona que escribe el código.',
-    hubMetaTitle: 'Servicios de desarrollo de software y páginas web en Higüey y Punta Cana',
+      'Soy Adrián Hendrix de Jesús Rubio, programador full stack e ingeniero de software independiente con base en Higüey, La Altagracia. Construyo software a medida, páginas y aplicaciones web para negocios de Higüey, Punta Cana, Bávaro y el resto del país, y también para clientes de otros países en remoto. Trabajas directamente conmigo: hablas con la persona que escribe el código.',
+    hubMetaTitle: 'Servicios de programación, software y páginas web en Higüey y Punta Cana',
     included: 'Qué incluye',
     idealFor: 'Ideal para',
     process: 'Cómo trabajamos',
@@ -73,7 +87,7 @@ const es = {
   ],
   local: {
     kicker: 'zona',
-    title: 'Desarrollador local en La Altagracia, disponible para todo el país',
+    title: 'Programador local en Higüey y Punta Cana, disponible para todo el país',
     text:
       'Vivo en Higüey y trabajo con negocios de Higüey, Punta Cana, Bávaro, Verón, Cap Cana y el resto de La Altagracia. Puedo reunirme en persona en la zona este y trabajo en remoto con clientes de Santo Domingo, Santiago, el resto de República Dominicana y otros países.',
     remote: 'Remoto para RD, Estados Unidos, Latinoamérica y Europa',

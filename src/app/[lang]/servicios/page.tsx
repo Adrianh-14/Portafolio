@@ -8,6 +8,7 @@ import { hasLocale, localePath, OG_LOCALE, pathsFor } from '@/lib/i18n/config';
 import { localizeProfile } from '@/lib/i18n/content';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { SERVICES } from '@/lib/i18n/services';
+import { cityPath, CITIES } from '@/lib/i18n/cities';
 import { LEGAL_NAME } from '@/lib/identity';
 import { absoluteUrl, alternates, breadcrumbs, faqSchema, jsonLd } from '@/lib/site';
 import { waLink } from '@/lib/whatsapp';
@@ -79,7 +80,20 @@ export default async function ServicesPage({ params }: PageProps<'/[lang]/servic
 
         <section className="card grid gap-6 rounded-[28px] p-7 sm:p-12 lg:grid-cols-2">
           <h2 className="font-display text-3xl font-bold tracking-[-0.03em]">{d.local.title}</h2>
-          <p className="leading-relaxed text-body">{d.local.text}</p>
+          <div className="space-y-4">
+            <p className="leading-relaxed text-body">{d.local.text}</p>
+            {lang === 'es' && (
+              <ul className="flex flex-wrap gap-2">
+                {CITIES.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={cityPath(c.slug)} className="inline-block rounded-full border border-cyan/40 px-4 py-2.5 text-sm text-cyan transition hover:bg-cyan/10">
+                      Programador en {c.name} →
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </section>
 
         <ProcessSteps d={d} />

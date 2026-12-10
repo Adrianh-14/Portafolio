@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { CITY_SEGMENT } from '@/lib/i18n/cities';
 import { DEFAULT_LOCALE, hasLocale, LOCALE_COOKIE, localePath, SEGMENT_TO_FOLDER, type Locale } from '@/lib/i18n/config';
 
 export async function proxy(request: NextRequest) {
@@ -50,7 +51,7 @@ function localeProxy(request: NextRequest) {
   if (parts[0] && hasLocale(parts[0])) {
     lang = parts[0];
     rest = parts.slice(1);
-  } else if (request.method === 'GET' && !ASSET.test(last)) {
+  } else if (request.method === 'GET' && !ASSET.test(last) && rest[0] !== CITY_SEGMENT) {
     const saved = request.cookies.get(LOCALE_COOKIE)?.value;
     const isBot = BOTS.test(request.headers.get('user-agent') ?? '');
     const wanted = saved && hasLocale(saved) ? saved : isBot ? DEFAULT_LOCALE : preferred(request.headers.get('accept-language'));

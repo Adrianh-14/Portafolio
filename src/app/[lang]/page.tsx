@@ -15,6 +15,7 @@ import { hasLocale, localePath, pathsFor, type Locale } from '@/lib/i18n/config'
 import { localizePortfolio } from '@/lib/i18n/content';
 import { getDictionary, type Dictionary } from '@/lib/i18n/dictionaries';
 import { SERVICES } from '@/lib/i18n/services';
+import { cityPath, CITIES } from '@/lib/i18n/cities';
 import { LEGAL_NAME } from '@/lib/identity';
 import { faqSchema, jsonLd } from '@/lib/site';
 import { buildHtmlLines } from '@/lib/html-lines';
@@ -171,7 +172,15 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
               <div className="flex flex-col gap-4 lg:col-span-5">
                 <p className="leading-relaxed text-body">{d.local.text}</p>
                 <ul className="flex flex-wrap gap-2 text-sm">
-                  {['Higüey', 'Punta Cana', 'Bávaro', 'Cap Cana', 'Verón', 'La Altagracia', 'Santo Domingo'].map((z) => (
+                  {lang === 'es' &&
+                    CITIES.map((c) => (
+                      <li key={c.slug}>
+                        <Link href={cityPath(c.slug)} className="inline-block rounded-full border border-cyan/40 px-3.5 py-2 text-cyan transition hover:bg-cyan/10">
+                          Programador en {c.name} →
+                        </Link>
+                      </li>
+                    ))}
+                  {['Bávaro', 'Cap Cana', 'Verón', 'La Altagracia', 'Santo Domingo', ...(lang === 'es' ? [] : ['Higüey', 'Punta Cana'])].map((z) => (
                     <li key={z} className="rounded-full border border-line px-3.5 py-2">
                       {z}
                     </li>
@@ -247,6 +256,19 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <footer className="flex flex-wrap justify-between gap-4 border-t border-[#232326] pb-10 pt-7 text-[13px] text-mute">
           <p className="max-w-[640px]">
             © <CurrentYear /> {LEGAL_NAME} (Adrian Hendrix Dev). {d.meta.role} · {d.meta.areas}. {d.footer.about}
+            {lang === 'es' && (
+              <>
+                {' '}
+                {CITIES.map((c, i) => (
+                  <span key={c.slug}>
+                    {i > 0 && ' · '}
+                    <Link href={cityPath(c.slug)} className="underline-offset-2 hover:text-cyan hover:underline">
+                      Programador en {c.name}
+                    </Link>
+                  </span>
+                ))}
+              </>
+            )}
           </p>
           <span className="font-mono">{d.footer.builtWith}</span>
         </footer>
