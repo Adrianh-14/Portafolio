@@ -25,12 +25,12 @@ export const CITIES: City[] = [
     slug: 'higuey',
     name: 'Higüey',
     places: ['Higüey', 'Salvaleón de Higüey', 'La Otra Banda', 'La Altagracia'],
-    metaTitle: 'Programador en Higüey | Desarrollador e ingeniero de software y sistemas',
+    metaTitle: 'Programador en Higüey | Creación de páginas web y sistemas',
     metaDescription:
-      'Programador, desarrollador e ingeniero de software en Higüey, La Altagracia. Programación de sistemas, aplicaciones, páginas web y software a medida para negocios de Higüey. Trato directo y precio cerrado.',
+      'Programador, desarrollador e ingeniero de software en Higüey, La Altagracia. Creación de páginas web, creación de sistemas, aplicaciones y software a medida para negocios de Higüey. Trato directo y precio cerrado.',
     h1: 'Programador, desarrollador e ingeniero de software en Higüey',
     intro: [
-      '¿Necesitas una página web para tu negocio, un sistema para llevar el inventario y la facturación, o una tienda para vender por internet? Soy Adrián Hendrix de Jesús Rubio, programador full stack e ingeniero de software, y vivo en Higüey. Me dedico a la programación de sistemas, aplicaciones y páginas web para negocios de Higüey y de toda La Altagracia.',
+      '¿Necesitas una página web para tu negocio, un sistema para llevar el inventario y la facturación, o una tienda para vender por internet? Soy Adrián Hendrix de Jesús Rubio, programador full stack e ingeniero de software, y vivo en Higüey. Me dedico a la creación de páginas web, la creación de sistemas y la programación de aplicaciones para negocios de Higüey y de toda La Altagracia.',
       'No tienes que saber de tecnología. Me cuentas cómo trabaja tu negocio, en persona aquí en Higüey o por WhatsApp, y yo me encargo de todo: el diseño, la programación, el dominio, el alojamiento y enseñarte a usarlo. Hablas siempre conmigo, la persona que hace el trabajo.',
     ],
     searches: [
@@ -38,6 +38,8 @@ export const CITIES: City[] = [
       'Desarrollador de software en Higüey',
       'Ingeniero en sistemas en Higüey',
       'Servicios de programación en Higüey',
+      'Creación de páginas web en Higüey',
+      'Creación de sistemas en Higüey',
       'Diseño de páginas web en Higüey',
       'Desarrollo de sistemas en Higüey',
       'Sistema de facturación con NCF',
@@ -72,12 +74,12 @@ export const CITIES: City[] = [
     slug: 'punta-cana',
     name: 'Punta Cana',
     places: ['Punta Cana', 'Bávaro', 'Cap Cana', 'Verón', 'Friusa', 'Macao', 'Uvero Alto'],
-    metaTitle: 'Programador en Punta Cana y Bávaro | Desarrollador e ingeniero de software',
+    metaTitle: 'Programador en Punta Cana y Bávaro | Creación de páginas web y sistemas',
     metaDescription:
       'Programador, desarrollador e ingeniero de software para Punta Cana, Bávaro y Cap Cana: programación de sistemas, aplicaciones, páginas web en varios idiomas y software a medida para hoteles, villas, excursiones y negocios.',
     h1: 'Programador, desarrollador e ingeniero de software en Punta Cana y Bávaro',
     intro: [
-      'En Punta Cana tus clientes te buscan desde el celular, muchas veces en inglés y desde otro país. Una buena página web, rápida y en varios idiomas, es la diferencia entre que te reserven a ti o a la competencia. Soy Adrián Hendrix de Jesús Rubio, programador full stack e ingeniero de software con base en Higüey, a minutos de Punta Cana. Me dedico a la programación de sistemas, aplicaciones, sistemas de reservas y páginas web para negocios de Punta Cana, Bávaro, Cap Cana y Verón.',
+      'En Punta Cana tus clientes te buscan desde el celular, muchas veces en inglés y desde otro país. Una buena página web, rápida y en varios idiomas, es la diferencia entre que te reserven a ti o a la competencia. Soy Adrián Hendrix de Jesús Rubio, programador full stack e ingeniero de software con base en Higüey, a minutos de Punta Cana. Me dedico a la creación de páginas web, la creación de sistemas (reservas, inventario, facturación) y la programación de aplicaciones para negocios de Punta Cana, Bávaro, Cap Cana y Verón.',
       'Trabajas directamente conmigo, sin agencias ni intermediarios. Me encargo del diseño, la programación, el dominio, el alojamiento y de que tu página esté lista para salir en Google.',
     ],
     searches: [
@@ -85,6 +87,8 @@ export const CITIES: City[] = [
       'Desarrollador de software en Punta Cana',
       'Ingeniero en sistemas en Punta Cana',
       'Programador en Bávaro',
+      'Creación de páginas web en Punta Cana',
+      'Creación de sistemas en Punta Cana',
       'Diseño de páginas web en Punta Cana',
       'Desarrollo de páginas web en Bávaro',
       'Página web en inglés y español',

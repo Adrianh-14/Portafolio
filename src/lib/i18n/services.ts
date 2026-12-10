@@ -26,12 +26,12 @@ export const SERVICES: Service[] = [
     relatedTags: ['HR', '.NET', 'SaaS', 'Sistema'],
     es: {
       slug: 'desarrollo-de-software-a-medida',
-      name: 'Software a medida y sistemas de gestión',
+      name: 'Creación de sistemas y software a medida',
       short: 'Sistemas de inventario, facturación con NCF, punto de venta, nómina y gestión hechos para cómo trabaja tu negocio.',
-      metaTitle: 'Desarrollo de software a medida en Higüey y Punta Cana',
+      metaTitle: 'Creación y desarrollo de sistemas a medida en Higüey y Punta Cana',
       metaDescription:
-        'Desarrollo de sistemas a medida en Higüey, Punta Cana y República Dominicana: inventario, facturación con NCF, punto de venta, nómina y gestión. Desarrollador full stack independiente.',
-      h1: 'Desarrollo de software a medida en Higüey, Punta Cana y República Dominicana',
+        'Creación y desarrollo de sistemas a medida en Higüey, Punta Cana y República Dominicana: inventario, facturación con NCF, punto de venta, nómina y gestión. Desarrollador full stack independiente.',
+      h1: 'Creación de sistemas y software a medida en Higüey, Punta Cana y República Dominicana',
       intro: [
         'Si tu negocio funciona con hojas de Excel, cuadernos o un programa que no se adapta a tu forma de trabajar, un sistema a medida te ahorra horas cada semana. Desarrollo sistemas de gestión pensados para negocios de Higüey, Punta Cana y el resto de La Altagracia: colmados, ferreterías, farmacias, distribuidoras, consultorios, hoteles y empresas de servicios.',
         'Como desarrollador full stack me encargo de todo: base de datos, servidor, panel web, usuarios y permisos, reportes y la puesta en producción. Ya construí un sistema de recursos humanos con nómina automatizada y ponche por reconocimiento facial, así que sé lo que implica un sistema que se usa todos los días.',
@@ -111,12 +111,12 @@ export const SERVICES: Service[] = [
     relatedTags: ['Web', 'Landing'],
     es: {
       slug: 'diseno-de-paginas-web',
-      name: 'Páginas web para negocios',
+      name: 'Creación de páginas web',
       short: 'Sitios rápidos, bonitos y preparados para salir en Google, con botón de WhatsApp y formulario de contacto.',
-      metaTitle: 'Diseño de páginas web en Higüey y Punta Cana',
+      metaTitle: 'Creación y diseño de páginas web en Higüey y Punta Cana',
       metaDescription:
-        'Diseño y desarrollo de páginas web en Higüey, Punta Cana y La Altagracia: sitios rápidos, adaptados al celular, con SEO para salir en Google y botón de WhatsApp.',
-      h1: 'Diseño y desarrollo de páginas web en Higüey y Punta Cana',
+        'Creación, diseño y desarrollo de páginas web en Higüey, Punta Cana y La Altagracia: sitios rápidos, adaptados al celular, con SEO para salir en Google y botón de WhatsApp.',
+      h1: 'Creación y diseño de páginas web en Higüey y Punta Cana',
       intro: [
         'Tu página web es lo primero que ve un cliente cuando te busca en Google. Diseño páginas web para negocios de Higüey, Punta Cana, Bávaro y todo el país: rápidas, adaptadas al celular y preparadas para posicionarse en buscadores.',
         'No uso plantillas pesadas: cada sitio está programado para cargar en menos de dos segundos, con la información que tus clientes buscan y un camino directo para escribirte por WhatsApp o cotizar.',

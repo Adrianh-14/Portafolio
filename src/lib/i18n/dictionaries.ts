@@ -7,9 +7,14 @@ const es = {
     role: 'Programador full stack e ingeniero de software',
     areas: 'Higüey, Punta Cana y La Altagracia, República Dominicana',
     description:
-      'Programador, desarrollador e ingeniero de software en Higüey y Punta Cana: programación de sistemas, aplicaciones, páginas web, sistemas de facturación e inventario, tiendas online y software a medida para negocios de La Altagracia y toda República Dominicana. Trato directo y precio cerrado.',
+      'Programador, desarrollador e ingeniero de software en Higüey y Punta Cana: creación de páginas web, creación de sistemas (facturación, inventario), aplicaciones, tiendas online y software a medida para negocios de La Altagracia y toda República Dominicana. Trato directo y precio cerrado.',
     keywords: [
       'desarrollador full stack República Dominicana',
+      'creación de páginas web Higüey',
+      'creación de páginas web Punta Cana',
+      'creación de sistemas Higüey',
+      'creación de sistemas Punta Cana',
+      'desarrollo de sistemas Punta Cana',
       'programador Higüey',
       'programador Punta Cana',
       'programador en República Dominicana',
