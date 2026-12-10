@@ -4,6 +4,7 @@ import { getPortfolio, PORTFOLIO_TAG } from '@/lib/data';
 import { LOCALES, localePath, type Locale } from '@/lib/i18n/config';
 import { SERVICES } from '@/lib/i18n/services';
 import { cityPath, CITIES } from '@/lib/i18n/cities';
+import { LOCAL_SERVICES, localServicePath } from '@/lib/i18n/local-services';
 import { absoluteUrl } from '@/lib/site';
 
 type Entry = MetadataRoute.Sitemap[number];
@@ -40,6 +41,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.95,
       alternates: { languages: { es: absoluteUrl(cityPath(c.slug)), 'x-default': absoluteUrl(cityPath(c.slug)) } },
+    })),
+    ...LOCAL_SERVICES.map((l) => ({
+      url: absoluteUrl(localServicePath(l)),
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+      alternates: { languages: { es: absoluteUrl(localServicePath(l)), 'x-default': absoluteUrl(localServicePath(l)) } },
     })),
     ...projects.flatMap((p) =>
       localized(() => `/proyectos/${p.slug}`, { lastModified, changeFrequency: 'monthly', priority: 0.7, images: p.images.map(absoluteUrl) }),

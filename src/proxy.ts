@@ -1,7 +1,8 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { CITY_SEGMENT } from '@/lib/i18n/cities';
-import { DEFAULT_LOCALE, hasLocale, LOCALE_COOKIE, localePath, SEGMENT_TO_FOLDER, type Locale } from '@/lib/i18n/config';
+import { SERVICES } from '@/lib/i18n/services';
+import { DEFAULT_LOCALE, hasLocale, LOCALE_COOKIE, LOCALES, localePath, SEGMENT_TO_FOLDER, type Locale } from '@/lib/i18n/config';
 
 export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith('/admin')) return adminProxy(request);
@@ -34,6 +35,9 @@ function preferred(header: string | null): Locale {
  * navegador en otro idioma se les manda una vez a su versión; los buscadores nunca
  * se redirigen, para que Google indexe cada idioma en su URL.
  */
+/** Páginas locales que solo existen en español: no se redirigen a otro idioma. */
+const spanishOnly = (rest: string[]) => rest[0] === CITY_SEGMENT || (rest[0] === 'servicios' && rest.length >= 3);
+
 function localeProxy(request: NextRequest) {
   const url = request.nextUrl;
   const parts = url.pathname.split('/').filter(Boolean);
@@ -51,12 +55,19 @@ function localeProxy(request: NextRequest) {
   if (parts[0] && hasLocale(parts[0])) {
     lang = parts[0];
     rest = parts.slice(1);
-  } else if (request.method === 'GET' && !ASSET.test(last) && rest[0] !== CITY_SEGMENT) {
+  } else if (request.method === 'GET' && !ASSET.test(last) && !spanishOnly(rest)) {
     const saved = request.cookies.get(LOCALE_COOKIE)?.value;
     const isBot = BOTS.test(request.headers.get('user-agent') ?? '');
     const wanted = saved && hasLocale(saved) ? saved : isBot ? DEFAULT_LOCALE : preferred(request.headers.get('accept-language'));
     if (wanted !== DEFAULT_LOCALE) {
-      const internal = [SEGMENT_TO_FOLDER[rest[0]] ?? rest[0], ...rest.slice(1)].filter(Boolean).join('/');
+      const folder = SEGMENT_TO_FOLDER[rest[0]] ?? rest[0];
+      let tail = rest.slice(1);
+      // Las páginas de servicio tienen un slug distinto en cada idioma.
+      if (folder === 'servicios' && tail[0]) {
+        const service = SERVICES.find((s) => LOCALES.some((l) => s[l].slug === tail[0]));
+        if (service) tail = [service[wanted].slug];
+      }
+      const internal = [folder, ...tail].filter(Boolean).join('/');
       const target = url.clone();
       target.pathname = localePath(wanted, `/${internal}`);
       const res = NextResponse.redirect(target, 307);

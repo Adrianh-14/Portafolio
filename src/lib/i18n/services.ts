@@ -38,7 +38,8 @@ export const SERVICES: Service[] = [
       ],
       includes: [
         'Inventario, compras y control de existencias por almacén o sucursal',
-        'Facturación con comprobantes fiscales (NCF) y reportes para la DGII',
+        'Facturación con comprobantes fiscales (NCF), facturación electrónica e-CF mediante proveedor autorizado y reportes para la DGII',
+        'Pagos con tarjeta mediante Azul, CardNet, Stripe o PayPal',
         'Punto de venta (POS) y cuadre de caja',
         'Nómina, ponche y gestión de empleados',
         'Usuarios, roles y permisos, con acceso desde la computadora o el celular',
@@ -49,6 +50,7 @@ export const SERVICES: Service[] = [
         { q: '¿Por qué un sistema a medida y no uno ya hecho?', a: 'Un sistema a medida se adapta a tus procesos, no al revés. Pagas por lo que usas, sin licencias por usuario, y el sistema puede crecer con tu negocio.' },
         { q: '¿El sistema funciona en la nube o en mi computadora?', a: 'Normalmente en la nube, para que puedas entrar desde cualquier lugar, pero también puede funcionar en tu red local si lo prefieres.' },
         { q: '¿Puedo migrar los datos que ya tengo en Excel?', a: 'Sí. Importo tus productos, clientes y empleados desde Excel u otro sistema para que empieces con todo cargado.' },
+        { q: '¿De quién es el código del sistema?', a: 'Tuyo. Al terminar te entrego el código fuente, la base de datos y los accesos. No pagas licencias por usar tu propio sistema.' },
       ],
     },
     en: {

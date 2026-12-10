@@ -9,6 +9,7 @@ import { hasLocale, LOCALES, localePath, OG_LOCALE, type Locale } from '@/lib/i1
 import { localizePortfolio } from '@/lib/i18n/content';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { findService, SERVICES, type Service } from '@/lib/i18n/services';
+import { localServicePath, localServicesFor } from '@/lib/i18n/local-services';
 import { LEGAL_NAME, SERVICE_AREAS } from '@/lib/identity';
 import { absoluteUrl, alternates, breadcrumbs, faqSchema, jsonLd } from '@/lib/site';
 import { waLink } from '@/lib/whatsapp';
@@ -125,6 +126,21 @@ export default async function ServicePage({ params }: PageProps<'/[lang]/servici
             {related.map((p, i) => (
               <ProjectShowcase key={p.slug} project={p} index={i} lang={lang} />
             ))}
+          </section>
+        )}
+
+        {lang === 'es' && localServicesFor(service.id).length > 0 && (
+          <section className="space-y-4">
+            <h2 className="font-display text-2xl font-bold">{t.name} por zona</h2>
+            <ul className="flex flex-wrap gap-2">
+              {localServicesFor(service.id).map((l) => (
+                <li key={l.city}>
+                  <Link href={localServicePath(l)} className="inline-block rounded-full border border-cyan/40 px-4 py-2.5 text-sm text-cyan transition hover:bg-cyan/10">
+                    {l.h1} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

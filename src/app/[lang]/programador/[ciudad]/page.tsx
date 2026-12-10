@@ -9,6 +9,7 @@ import { cityPath, CITIES, findCity } from '@/lib/i18n/cities';
 import { localePath, pathsFor } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { SERVICES } from '@/lib/i18n/services';
+import { findLocalService, localServicePath } from '@/lib/i18n/local-services';
 import { LEGAL_NAME } from '@/lib/identity';
 import { absoluteUrl, breadcrumbs, faqSchema, jsonLd } from '@/lib/site';
 import { waLink } from '@/lib/whatsapp';
@@ -98,15 +99,18 @@ export default async function CityPage({ params }: PageProps<'/[lang]/programado
         <section className="space-y-6">
           <h2 className="font-display text-3xl font-bold tracking-[-0.03em]">Lo que puedo hacer por tu negocio en {city.name}</h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s) => (
+            {SERVICES.map((s) => {
+              const local = findLocalService(s.id, city.slug);
+              return (
               <li key={s.id}>
-                <Link href={localePath('es', `/servicios/${s.es.slug}`)} className="card flex h-full flex-col gap-2 rounded-[22px] p-6 transition hover:border-white/20">
+                <Link href={local ? localServicePath(local) : localePath('es', `/servicios/${s.es.slug}`)} className="card flex h-full flex-col gap-2 rounded-[22px] p-6 transition hover:border-white/20">
                   <h3 className="font-display text-xl font-semibold">{s.es.name} en {city.name}</h3>
                   <p className="text-sm leading-relaxed text-body">{s.es.short}</p>
                   <span className="mt-auto pt-2 text-sm font-semibold">{d.services.more} →</span>
                 </Link>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>
 
